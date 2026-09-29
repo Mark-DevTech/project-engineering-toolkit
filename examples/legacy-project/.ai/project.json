@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "project_id": "existing-project",
+  "project_name": "Existing Project",
+  "profile_version": 1,
+  "description": "Example profile that references existing repository documentation instead of moving it.",
+  "stack": {},
+  "capabilities": {},
+  "paths": {
+    "guardrails": "AI_CONFIG/project-guardrails.md",
+    "documentation": "AI_CONFIG/documentation.md",
+    "skill_overrides": "AI_CONFIG/skills.md",
+    "workflow_dir": "AI_CONFIG/workflows",
+    "process_library_root": "claudeDocumentation/Processes",
+    "process_index": "claudeDocumentation/Processes/index.json"
+  },
+  "related_repositories": []
+}

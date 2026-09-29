@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "project-engineering-toolkit",
+  "version": "0.2.0",
+  "description": "Project-aware engineering skills that load repository guardrails, workflows, documentation rules, and indexed process knowledge before planning, debugging, or documenting work.",
+  "keywords": [
+    "engineering",
+    "coding",
+    "debugging",
+    "planning",
+    "project-knowledge"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Project Engineering Toolkit",
+        "shortDescription": "Project-aware planning, debugging, and process knowledge workflows",
+        "longDescription": "Reusable engineering skills that adapt to each repository through a project profile, explicit guardrails, task workflows, and an indexed process library."
+      }
+    }
+  }
+}

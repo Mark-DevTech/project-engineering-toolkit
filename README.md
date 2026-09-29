@@ -1,0 +1,140 @@
+# Project Engineering Toolkit
+
+A skills-only ChatGPT/Codex plugin for reusable engineering workflows that adapt to the repository currently being worked on.
+
+The plugin separates **engineering methodology** from **project-specific governance**:
+
+- Skills define *how to work*: plan, debug, document, refresh, and validate.
+- The repository defines *how work must be done here*: guardrails, workflows, documentation rules, capabilities, related repositories, and process knowledge.
+
+## Included skills
+
+| Skill | Purpose |
+|---|---|
+| `create-implementation-plan` | Produce a repository-grounded executor plan without implementing it. |
+| `debug-root-cause` | Investigate a bug from evidence to a confirmed root cause before fixes. |
+| `find-project-process` | Locate existing process/workflow documentation from the project process index. |
+| `document-current-process` | Document an existing application process and register it in the process index. |
+| `refresh-process-documentation` | Refresh an existing process document against current source with minimal rescanning. |
+| `initialize-project-profile` | Create a standard `.ai/` project profile for a new repository. |
+| `validate-project-profile` | Check a project profile and process library for structural problems. |
+| `add-toolkit-skill` | Add a narrowly scoped reusable skill to the toolkit source with activation tests and versioning. |
+| `update-toolkit-skill` | Update an existing toolkit skill while preserving activation and compatibility contracts. |
+| `remove-toolkit-skill` | Safely remove an explicitly named toolkit skill and clean up dependencies and references. |
+
+The plugin intentionally does **not** include an always-on router skill. Skills have narrow descriptions so routine coding requests do not automatically trigger a large methodology.
+
+## Toolkit maintenance skills
+
+The three maintenance skills operate on the **Project Engineering Toolkit source itself**, not on application code or a project's `.ai/` profile:
+
+- `add-toolkit-skill` creates a new skill only after checking for overlap and defining narrow activation boundaries.
+- `update-toolkit-skill` modifies one existing skill and treats activation cases as regressions to preserve unless intentionally changed.
+- `remove-toolkit-skill` requires an explicitly named target and performs a dependency/reference scan before deletion.
+
+All three use `docs/TOOLKIT-SKILL-MAINTENANCE.md` and can run `scripts/validate_toolkit.py` for deterministic structural checks. They do not commit, push, publish, update a marketplace, or replace an installed plugin unless the user separately requests that action.
+
+## Repository contract
+
+New projects should use:
+
+```text
+.ai/
+├── project.json
+├── guardrails.md
+├── documentation.md
+├── skills.md
+├── workflows/
+│   ├── feature.md
+│   ├── bug.md
+│   ├── testing.md
+│   ├── database.md
+│   ├── review.md
+│   ├── refactor.md
+│   ├── deployment.md
+│   └── multi-repository.md
+└── knowledge/
+    └── processes/
+        ├── index.json
+        └── <process-id>/
+            ├── process.json
+            ├── README.md
+            └── optional layer documents
+```
+
+`AGENTS.md` and more-specific repository instructions remain authoritative. The `.ai/` profile supplements them and gives the plugin deterministic places to look for project context.
+
+## Project-resolution precedence
+
+Skills use this precedence unless higher-level runtime instructions say otherwise:
+
+1. Current explicit user request.
+2. Applicable `AGENTS.md`, `AGENTS.override.md`, and nested repository instructions.
+3. `.ai/project.json` and referenced project guardrails.
+4. Applicable `.ai/workflows/*.md` files.
+5. `.ai/documentation.md` and relevant `.ai/skills.md` overrides.
+6. The activated plugin skill's generic methodology.
+7. Generic defaults.
+
+## Retrieve before rediscovering
+
+Planning and debugging skills first inspect the process index and related process documents. Process documentation is treated as a **navigation map, not absolute truth**: relevant paths and symbols are revalidated against the current repository before conclusions are made. Source scanning is then limited to unresolved or changed boundaries.
+
+## Process metadata
+
+Each process folder contains a machine-readable `process.json`. Example:
+
+```json
+{
+  "schema_version": 1,
+  "id": "order-checkout",
+  "title": "Order Checkout",
+  "status": "current",
+  "aliases": ["checkout", "place order"],
+  "domains": ["orders"],
+  "roles": ["customer"],
+  "layers": ["frontend", "backend", "database"],
+  "keywords": ["checkout", "order", "payment"],
+  "entry_points": ["src/pages/checkout.tsx"],
+  "related_processes": ["payment-capture"],
+  "sources": [
+    {"path": "src/pages/checkout.tsx", "symbols": ["CheckoutPage"]}
+  ],
+  "documents": {
+    "overview": "README.md"
+  },
+  "last_verified": {
+    "commit": "abc1234",
+    "date": "2026-09-29"
+  }
+}
+```
+
+Use `path + symbol` as the stable source identity. Line numbers can be navigation hints but should not be the authoritative reference.
+
+## Local installation
+
+The package includes a portable root `plugin.json` and a compatibility `.codex-plugin/plugin.json`.
+
+For a local marketplace, copy the plugin under a marketplace root and add an entry equivalent to `examples/marketplace.json`. The marketplace `source.path` must be relative to the marketplace root and start with `./`.
+
+## Suggested first-time workflow
+
+1. Install the plugin locally.
+2. In a project, invoke `initialize-project-profile` and review the proposed `.ai/` files before allowing writes.
+3. Populate project guardrails and workflows.
+4. Use `document-current-process` on the most important existing flows.
+5. Use `validate-project-profile`.
+6. Test `debug-root-cause` and `create-implementation-plan` on representative issues.
+
+## Design principles
+
+- Retrieve before rediscovering.
+- Validate before trusting documentation.
+- Load only the workflow references relevant to the current task.
+- Keep project rules in the repository, not hard-coded into generic skills.
+- No fixes before root-cause evidence.
+- Planning is not implementation authorization.
+- Prefer exact paths and symbols over broad repository scans.
+- Treat tool/command/database approvals as project policy, not assumptions.
+- Treat toolkit maintenance as versioned source changes with activation regression tests.

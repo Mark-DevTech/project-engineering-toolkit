@@ -1,0 +1,22 @@
+---
+name: {{skill-name}}
+description: {{goal-oriented activation condition}} Do not use for {{important nearby non-trigger}}.
+---
+
+# {{Skill Title}}
+
+{{One-sentence outcome.}}
+
+## Workflow
+
+1. {{First deterministic or evidence-based step.}}
+2. {{Next step.}}
+3. {{Validation/approval step.}}
+
+## Output
+
+- {{Expected result.}}
+
+## Stop conditions
+
+- {{Condition requiring clarification, approval, or escalation.}}

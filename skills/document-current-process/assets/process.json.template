@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "process-id",
+  "title": "Process Title",
+  "status": "unverified",
+  "aliases": [],
+  "domains": [],
+  "roles": [],
+  "layers": [],
+  "keywords": [],
+  "entry_points": [],
+  "related_processes": [],
+  "sources": [
+    {"path": "path/to/source", "symbols": ["SymbolName"]}
+  ],
+  "documents": {"overview": "README.md"},
+  "last_verified": {"commit": null, "date": null}
+}

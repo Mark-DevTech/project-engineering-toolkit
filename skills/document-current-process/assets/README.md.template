@@ -1,0 +1,31 @@
+# <Process Title>
+
+## Purpose
+
+## Actors and roles
+
+## Trigger and preconditions
+
+## High-level flow
+
+## Boundaries and contracts
+
+## Key source map
+
+| Path | Symbol | Responsibility |
+|---|---|---|
+| | | |
+
+## Business rules and invariants
+
+## Failure and error paths
+
+## Related processes
+
+## Known unknowns
+
+## Verification
+
+- Status: unverified
+- Commit:
+- Date:

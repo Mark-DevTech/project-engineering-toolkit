@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project_id": "example-app",
+  "project_name": "Example App",
+  "profile_version": 1,
+  "description": "Example reusable project profile",
+  "stack": {
+    "frontend": "unknown",
+    "backend": "unknown",
+    "database": "unknown"
+  },
+  "capabilities": {
+    "offline": false,
+    "queue": false,
+    "scheduler": false,
+    "containers": false
+  },
+  "paths": {
+    "guardrails": ".ai/guardrails.md",
+    "documentation": ".ai/documentation.md",
+    "skill_overrides": ".ai/skills.md",
+    "workflow_dir": ".ai/workflows",
+    "process_library_root": ".ai/knowledge/processes",
+    "process_index": ".ai/knowledge/processes/index.json"
+  },
+  "related_repositories": []
+}
