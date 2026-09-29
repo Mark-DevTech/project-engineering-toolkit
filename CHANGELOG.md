@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 - 2026-09-29
+
+Strengthened feature regression review evidence and scope controls.
+
+- Added proposed/implemented review modes, changed-contract-first impact discovery, bounded impact classes, causal proof requirements, and explicit test/CI/runtime evidence reporting.
+- Added reusable review criteria and a compact report format while preserving generic project-context handling.
+
+## 0.3.0 - 2026-09-29
+
+Added cross-feature regression review capability.
+
+- Added `feature-regression-review` to compare documented processes with current code and identify evidence-backed compatibility risks in neighboring workflows.
+- Added activation and workflow cases covering adjacent planning, debugging, and process-documentation boundaries.
+
 ## 0.2.0 - 2026-09-29
 
 Added core toolkit self-maintenance workflows.

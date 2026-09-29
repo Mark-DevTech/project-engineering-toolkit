@@ -2,6 +2,30 @@
 
 Use these prompts in clean Work/Codex sessions after installing the plugin. The purpose is to verify skill activation boundaries as well as output quality.
 
+## feature-regression-review
+
+Should activate:
+- "Review this feature plan for regressions to existing checkout and refund flows."
+- "Assess whether this API change could break other processes that consume the same data."
+- "Review the implementation diff for cross-feature regressions before merge."
+- "Review this PR against its target branch and identify downstream contract risks."
+
+Should not activate:
+- "Create an implementation plan for this feature." (unless cross-feature regression review is requested)
+- "The new checkout flow is failing; find the root cause."
+- "Document how the current refund process works."
+
+Expected behavior:
+- Selects PROPOSED or IMPLEMENTED mode and treats proposed-mode concerns as risks/requirements/checks unless implementation evidence supports a defect claim.
+- In implemented PR/branch reviews, uses the authoritative base-to-head change set when available and reads changed hunks to extract concrete contracts before blast-radius discovery.
+- Queries the configured process index with changed-contract terms, reads a small relevant set first, and validates material references against source.
+- Classifies impacts DIRECT, CONTRACT, PROPAGATED, or SPECULATIVE; excludes speculative candidates from findings and normally limits propagation to two evidenced hops.
+- Requires a complete change-to-contract-to-consumer-to-invariant-to-scenario chain for confirmed regression findings.
+- Separates test code inspected, local execution, CI observed, runtime behavior verified, and missing verification.
+- Uses prior bug records as hypotheses only; reports severity, confidence/evidence, and one of the four scoped verdicts.
+- Uses a shared project-context resolver if available; until then follows current profile/instruction handling. Does not implement fixes or rewrite process documentation.
+- Continues targeted source discovery when process documentation is missing and reports that gap.
+
 ## create-implementation-plan
 
 Should activate:
@@ -151,4 +175,3 @@ Expected behavior:
 - Stops when another skill depends on the target and no replacement/break decision exists.
 - Removes obsolete README/EVAL entries and updates migration notes when needed.
 - Updates version metadata and validates that no unintended live references remain.
-

@@ -1,0 +1,34 @@
+---
+name: feature-regression-review
+description: Review a proposed feature or implemented change set for evidence-backed regression risks to other project processes, using changed contracts and indexed process documentation. Do not use for feature planning without cross-feature review, debugging a reported failure, or documenting a current process.
+---
+
+# Feature Regression Review
+
+Identify existing project behavior that a proposed or implemented feature could unintentionally break. Use implementation evidence for code claims and reserve runtime evidence for observed execution.
+
+## Project context
+
+1. Identify participating repository roots and applicable instructions. Use the toolkit's shared project-context resolver when available; until then, retain the existing handling: read applicable `AGENTS.md`/`AGENTS.override.md`, use `.ai/project.json` paths when present, and load only relevant guardrails, workflows, documentation policy, and skill overrides. Do not invent project rules.
+2. Follow resolved repository policy for commands, tests, data access, artifacts, and approvals. Preserve existing user changes.
+
+## Review workflow
+
+1. **Select mode.** `PROPOSED` reviews an issue, specification, design, or plan before code exists. `IMPLEMENTED` reviews a diff, branch, commit range, or PR. If a request spans both, keep conclusions separated by mode.
+2. **Establish the change set.** In `IMPLEMENTED` mode, inspect the authoritative base-to-head change set when available, using merge-base/base-to-head semantics. Read changed hunks and resulting contracts; filenames alone are not impact evidence. If unavailable, state the basis and limitation. In `PROPOSED` mode, extract only explicit planned changes and mark unknown implementation details.
+3. **Extract changed contracts before expanding impact.** Identify concrete changed interfaces, shapes, semantics, state, identity/scope, transitions, permissions, events, timing, cache/sync, shared components/services, and configuration, as applicable. Unknown or merely suspected changes do not drive broad searches. Use `references/review-method.md` for the contract inventory and evidence rules.
+4. **Retrieve processes first.** Query the configured process index (default `.ai/knowledge/processes/index.json`) using concrete changed paths/symbols/contracts plus routes, tables, states, roles, domains, and feature terms. Read only the most relevant documents first, normally 1-3. Validate relevant references against current source; docs are navigation, not proof. If no process is documented, continue with targeted discovery and report the gap.
+5. **Trace bounded impact.** Classify candidate processes `DIRECT`, `CONTRACT`, `PROPAGATED`, or `SPECULATIVE`. Expand only for demonstrated dependencies, normally no more than two dependency hops; wider tracing needs a justified cross-cutting contract. Speculative items are not findings. Never assume uninspected paths are safe.
+6. **Analyze tests and history.** Locate tests for changed contracts and materially affected processes; inspect relevant prior bug investigations/issues/PRs for high-risk or fragile contracts when available. Report separately what test code was inspected, what ran locally, what CI result was observed, what runtime behavior was verified, and what remains unverified. Past bugs inform hypotheses, never prove a current defect.
+7. **Report findings and verdict.** Every confirmed regression must show `change → changed contract → consumer/process → existing invariant → regression scenario` with source evidence. If the chain is incomplete, report a risk or verification gap, not a defect. Use the verdicts and compact report shape in `references/review-method.md`. Do not implement fixes or update process documentation unless separately requested.
+
+## Review principles
+
+- Keep the review generic. Project-specific rules belong in the project profile, guardrails, workflows, and process documentation.
+- Keep source inspection targeted to changed contracts and demonstrated dependencies. A clean result is bounded to the inspected scope.
+
+## Stop conditions
+
+- If the change boundary or expected behavior is materially ambiguous, ask for the missing proposal/acceptance criteria while continuing any independent context discovery.
+- If a required repository command or data access is approval-gated, follow that gate; do not bypass it.
+- If key code or process evidence is unavailable, mark the review incomplete and name the exact missing evidence.

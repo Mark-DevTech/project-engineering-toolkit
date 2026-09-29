@@ -12,6 +12,7 @@ The plugin separates **engineering methodology** from **project-specific governa
 | Skill | Purpose |
 |---|---|
 | `create-implementation-plan` | Produce a repository-grounded executor plan without implementing it. |
+| `feature-regression-review` | Review proposed or implemented changes for evidence-backed regression risks across documented processes. |
 | `debug-root-cause` | Investigate a bug from evidence to a confirmed root cause before fixes. |
 | `find-project-process` | Locate existing process/workflow documentation from the project process index. |
 | `document-current-process` | Document an existing application process and register it in the process index. |
