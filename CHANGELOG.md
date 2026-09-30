@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.0 - 2026-09-30
+
+Added generic bug resolution orchestration.
+
+- Added `workflows/bug-fix.md` with scope-aware lifecycle entry, root-cause confidence gates, original-failure verification, failed-fix return to debugging, and conditional regression/documentation stages.
+- Extracted shared parent implementation orchestration from New Feature into `docs/IMPLEMENTATION-ORCHESTRATION.md`; both workflows reuse the task handoff and execution skill.
+- Clarified compact approved task definitions for bounded fixes and added bug-specific cause/invariant packet inputs without changing profile or plan schemas.
+- Added bug workflow evals and extended structural workflow/reference checks; synchronized manifests at `0.6.0`.
+
+## 0.5.0 - 2026-09-30
+
+Added the first generic engineering workflow and bounded implementation execution.
+
+- Added `workflows/new-feature.md` with scope-aware lifecycle entry, skill handoffs, parent integration, verification/review gates and conditional documentation updates.
+- Added `execute-implementation-task` and a minimal task-packet/result contract for approved bounded work, cost-aware scheduling and blocked-plan escalation.
+- Extended planning with optional dependency, parallel-candidate and write-set fields without changing the project profile or plan schema.
+- Added workflow/executor evals and structural validation for workflow references and lifecycle states; synchronized both plugin manifests.
+
 ## 0.4.0 - 2026-09-29
 
 Strengthened feature regression review evidence and scope controls.

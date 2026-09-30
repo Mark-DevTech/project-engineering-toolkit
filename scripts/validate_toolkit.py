@@ -129,6 +129,81 @@ def main() -> int:
             "Missing core maintenance skill(s): " + ", ".join(sorted(missing_maintenance))
         )
 
+    # Workflow references reuse the existing skills; no workflow manifest/schema.
+    workflow_path = root / "workflows" / "new-feature.md"
+    contract_path = root / "docs" / "IMPLEMENTATION-TASK-CONTRACT.md"
+    bug_workflow_path = root / "workflows" / "bug-fix.md"
+    orchestration_path = root / "docs" / "IMPLEMENTATION-ORCHESTRATION.md"
+    if not workflow_path.is_file():
+        errors.append("Missing workflow: workflows/new-feature.md")
+    else:
+        workflow = workflow_path.read_text(encoding="utf-8")
+        for state in (
+            "IDEA", "REQUIREMENTS_READY", "PLANNED", "APPROVED",
+            "IMPLEMENTING", "IMPLEMENTED", "TESTED", "REVIEWED", "COMPLETE",
+        ):
+            if not re.search(rf"\b{state}\b", workflow):
+                errors.append(f"New Feature Workflow missing lifecycle state: {state}")
+        for name in (
+            "find-project-process", "create-implementation-plan",
+            "execute-implementation-task", "feature-regression-review",
+            "refresh-process-documentation", "document-current-process",
+        ):
+            if name not in skill_names:
+                errors.append(f"New Feature Workflow requires missing skill: {name}")
+            if name not in workflow:
+                errors.append(f"New Feature Workflow missing skill handoff: {name}")
+        for label, document in (("README.md", readme), ("EVALS.md", evals)):
+            if "New Feature Workflow" not in document:
+                errors.append(f"{label} does not mention New Feature Workflow")
+    if not contract_path.is_file():
+        errors.append("Missing implementation task handoff contract")
+
+    if not bug_workflow_path.is_file():
+        errors.append("Missing workflow: workflows/bug-fix.md")
+    else:
+        bug_workflow = bug_workflow_path.read_text(encoding="utf-8")
+        for state in (
+            "REPORTED", "TRIAGED", "REPRODUCED", "ROOT_CAUSE_CONFIRMED",
+            "FIX_PLANNED", "FIX_APPROVED", "IMPLEMENTING", "IMPLEMENTED",
+            "VERIFIED", "REGRESSION_REVIEWED", "COMPLETE",
+        ):
+            if not re.search(rf"\b{state}\b", bug_workflow):
+                errors.append(f"Bug Fix Workflow missing lifecycle state: {state}")
+        for name in (
+            "find-project-process", "debug-root-cause",
+            "create-implementation-plan", "execute-implementation-task",
+            "feature-regression-review", "refresh-process-documentation",
+        ):
+            if name not in skill_names:
+                errors.append(f"Bug Fix Workflow requires missing skill: {name}")
+            if name not in bug_workflow:
+                errors.append(f"Bug Fix Workflow missing skill handoff: {name}")
+        for label, document in (("README.md", readme), ("EVALS.md", evals)):
+            if "Bug Fix Workflow" not in document:
+                errors.append(f"{label} does not mention Bug Fix Workflow")
+    if not orchestration_path.is_file():
+        errors.append("Missing shared implementation orchestration reference")
+    for path in (workflow_path, bug_workflow_path):
+        if path.is_file() and "IMPLEMENTATION-ORCHESTRATION.md" not in path.read_text(encoding="utf-8"):
+            errors.append(f"Workflow does not reference shared orchestration: {path.name}")
+
+    # Check local links on the new surface, including the optional plan extension.
+    for document_path in (
+        workflow_path, bug_workflow_path, contract_path, orchestration_path,
+        skills_dir / "execute-implementation-task" / "SKILL.md",
+        skills_dir / "create-implementation-plan" / "SKILL.md",
+    ):
+        if not document_path.is_file():
+            continue
+        document = document_path.read_text(encoding="utf-8")
+        for link in re.findall(r"\[[^\]]*\]\(([^)]+)\)", document):
+            if "://" in link or link.startswith("#"):
+                continue
+            target = link.split("#", 1)[0]
+            if not (document_path.parent / target).is_file():
+                errors.append(f"Broken local link in {document_path.relative_to(root)}: {link}")
+
     print(f"Toolkit root: {root}")
     print(f"Skills found: {len(skill_names)}")
     if version:

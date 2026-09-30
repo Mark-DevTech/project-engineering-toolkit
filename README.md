@@ -1,10 +1,11 @@
 # Project Engineering Toolkit
 
-A skills-only ChatGPT/Codex plugin for reusable engineering workflows that adapt to the repository currently being worked on.
+A ChatGPT/Codex plugin with reusable engineering skills and explicitly selected workflows that adapt to the repository currently being worked on.
 
 The plugin separates **engineering methodology** from **project-specific governance**:
 
 - Skills define *how to work*: plan, debug, document, refresh, and validate.
+- Workflows define stage order, gates, skill ownership, and evidence handoffs.
 - The repository defines *how work must be done here*: guardrails, workflows, documentation rules, capabilities, related repositories, and process knowledge.
 
 ## Included skills
@@ -12,6 +13,7 @@ The plugin separates **engineering methodology** from **project-specific governa
 | Skill | Purpose |
 |---|---|
 | `create-implementation-plan` | Produce a repository-grounded executor plan without implementing it. |
+| `execute-implementation-task` | Execute one assigned task/group from an approved plan with bounded scope and task-local verification. |
 | `feature-regression-review` | Review proposed or implemented changes for evidence-backed regression risks across documented processes. |
 | `debug-root-cause` | Investigate a bug from evidence to a confirmed root cause before fixes. |
 | `find-project-process` | Locate existing process/workflow documentation from the project process index. |
@@ -24,6 +26,18 @@ The plugin separates **engineering methodology** from **project-specific governa
 | `remove-toolkit-skill` | Safely remove an explicitly named toolkit skill and clean up dependencies and references. |
 
 The plugin intentionally does **not** include an always-on router skill. Skills have narrow descriptions so routine coding requests do not automatically trigger a large methodology.
+
+## Included workflows
+
+Open/reference [New Feature Workflow](workflows/new-feature.md) to orchestrate requirements, process retrieval, planning, bounded implementation, integration, verification, regression review and conditional documentation updates. It resumes from existing lifecycle evidence and stops at the requested scope; planning and review requests do not authorize implementation or fixes.
+
+The workflow is a Markdown reference, not a new plugin registration mechanism. A project's configured feature workflow (default `.ai/workflows/feature.md`) can reference it and add project-specific checks and gates. Both manifests retain the existing skill-discovery architecture. No shared instruction resolver or dedicated testing skill is introduced; the workflow follows current context discovery and project testing policy until those capabilities exist.
+
+The parent groups approved STEP-* tasks and chooses sequential or safe parallel execution. Executors use `execute-implementation-task` and the [task handoff contract](docs/IMPLEMENTATION-TASK-CONTRACT.md). Optional dependency/write-set fields in planning support scheduling without imposing a new plan schema.
+
+Open/reference [Bug Fix Workflow](workflows/bug-fix.md) for triage, root-cause evidence, proportional fix planning, bounded execution, original-failure verification, targeted regression checks/review and documentation impact. Investigation and review requests remain read-only; an unresolved cause prevents implementation. Projects specialize it through their configured bug workflow (default `.ai/workflows/bug.md`).
+
+Both workflows use [shared implementation orchestration](docs/IMPLEMENTATION-ORCHESTRATION.md) for grouping, agent cost/safety, dispatch and parent integration. Bug packets add root-cause and broken-invariant evidence to the existing task contract. No new debugging, execution or testing skill is introduced.
 
 ## Toolkit maintenance skills
 

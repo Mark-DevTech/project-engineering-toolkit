@@ -102,6 +102,8 @@ Each step must include:
 - stop/deviation conditions;
 - documentation updates when required.
 
+For agent-orchestrated execution, make dependencies and expected write sets explicit when they cannot safely be derived from the file map/actions. Optional fields are `depends_on` (STEP-* IDs), `can_parallelize_with` (candidate hints, not permission), and `shared_targets` / expected write set (paths/symbols). Declare consumed/produced contracts at task boundaries. Group tightly coupled steps when appropriate; avoid adding orchestration fields that provide no useful information. The executor/orchestrator must validate actual dependency readiness and write conflicts before parallel work.
+
 Do not prescribe full function bodies when an exact interface, behavior, and test already constrain the implementation. A plan should contain decisions the executor cannot safely make alone, not a transcript of the future code.
 
 ### 5. Specify verification
