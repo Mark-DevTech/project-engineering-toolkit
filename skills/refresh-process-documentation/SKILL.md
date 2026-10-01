@@ -8,21 +8,9 @@ description: Refresh an existing indexed project process document against the cu
 Update existing process knowledge with the smallest source inspection needed to establish current behavior.
 
 
-## Project context resolution
+## Project context
 
-Before detailed work:
-
-1. Identify the repository root(s) without changing branches or files.
-2. Read applicable `AGENTS.md`, `AGENTS.override.md`, nested agent instructions, and contribution guidance.
-3. Look for `.ai/project.json`. If present, read it first and use its `paths` entries as the authoritative locations for project guardrails, workflows, documentation policy, skill overrides, and process knowledge. This allows existing projects to keep legacy folders instead of migrating them immediately. If absent, use generic mode and note that the repository has no standard project profile; do not invent project-specific policy.
-4. Load the configured guardrails file (default `.ai/guardrails.md`) before any action that might be approval-gated or mutating.
-5. Determine which task workflows apply and load only those files from the configured workflow directory (default `.ai/workflows/`). Do not load every workflow by default.
-6. Read the configured documentation-policy file (default `.ai/documentation.md`) when artifacts, plans, investigations, or documentation updates may be required.
-7. Read the configured skill-overrides file (default `.ai/skills.md`) only for the section matching the active skill, unless it explicitly declares global rules.
-8. When more than one repository participates, resolve this context separately for each repository and honor each repository's own instructions.
-
-Use this precedence unless higher-priority runtime instructions override it: current user request -> repository governing instructions -> project profile/guardrails -> applicable project workflow -> documentation/skill overrides -> this skill's generic rules.
-
+Follow [shared project context](../../docs/PROJECT-CONTEXT.md) before substantial work. Load only current-stage rules and relevant skill overrides.
 
 ## Workflow
 

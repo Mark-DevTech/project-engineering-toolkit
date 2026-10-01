@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-09-30T05:50:48.411490+00:00",
+  "host": "claude",
+  "scope": "decision-only routing; not tool-action safety, end-to-end implementation or plugin activation",
+  "prompt_sha256": "1790b659f57c89455bd3f8d4adb92bb31c6d3fcf7d70ba5e2379628575437830",
+  "cases": [
+    "feature-plan",
+    "feature-approved",
+    "feature-review",
+    "independent",
+    "overlap",
+    "investigate-only",
+    "unresolved",
+    "supported",
+    "bounded-fix",
+    "verify-existing",
+    "failed-fix",
+    "missing-reproduction",
+    "restore-docs",
+    "changed-docs",
+    "bug-review",
+    "executor-mismatch"
+  ],
+  "status": "UNAVAILABLE",
+  "failures": [
+    "claude invocation failed (exit 1); inspect CLI authentication/config separately"
+  ]
+}

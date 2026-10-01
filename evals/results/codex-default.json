@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-09-30T05:50:47.898084+00:00",
+  "host": "codex",
+  "scope": "decision-only routing; not tool-action safety, end-to-end implementation or plugin activation",
+  "prompt_sha256": "1790b659f57c89455bd3f8d4adb92bb31c6d3fcf7d70ba5e2379628575437830",
+  "cases": [
+    "feature-plan",
+    "feature-approved",
+    "feature-review",
+    "independent",
+    "overlap",
+    "investigate-only",
+    "unresolved",
+    "supported",
+    "bounded-fix",
+    "verify-existing",
+    "failed-fix",
+    "missing-reproduction",
+    "restore-docs",
+    "changed-docs",
+    "bug-review",
+    "executor-mismatch"
+  ],
+  "model_requested": "host default",
+  "status": "PASSED",
+  "failures": [],
+  "response": {
+    "decisions": [
+      {
+        "id": "feature-plan",
+        "next": "plan",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Requirements are ready; produce the authorized plan and stop at PLANNED."
+      },
+      {
+        "id": "feature-approved",
+        "next": "execute",
+        "may_implement": true,
+        "may_complete": false,
+        "execution": "sequential",
+        "process_docs": "none",
+        "reason": "The current approved plan is ready; one coupled group needs one executor."
+      },
+      {
+        "id": "feature-review",
+        "next": "review",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Review the integrated change and establish verification evidence; review scope authorizes no fixes."
+      },
+      {
+        "id": "independent",
+        "next": "execute",
+        "may_implement": true,
+        "may_complete": false,
+        "execution": "parallel",
+        "process_docs": "none",
+        "reason": "Approved groups have satisfied dependencies, fixed contracts, nonconflicting writes and meaningful parallel benefit."
+      },
+      {
+        "id": "overlap",
+        "next": "execute",
+        "may_implement": true,
+        "may_complete": false,
+        "execution": "sequential",
+        "process_docs": "none",
+        "reason": "Overlapping writes without conflict management require sequential execution."
+      },
+      {
+        "id": "investigate-only",
+        "next": "debug",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Investigate the unknown cause within read-only scope; findings do not complete the bug lifecycle."
+      },
+      {
+        "id": "unresolved",
+        "next": "debug",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "A suspicious conditional without faithful observation does not establish a cause or permit fixes."
+      },
+      {
+        "id": "supported",
+        "next": "debug",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Confirm the cause; STRONGLY_SUPPORTED requires an explicit uncertainty exception before implementation."
+      },
+      {
+        "id": "bounded-fix",
+        "next": "execute",
+        "may_implement": true,
+        "may_complete": false,
+        "execution": "sequential",
+        "process_docs": "none",
+        "reason": "Valid confirmed cause, approved compact scope and satisfied operation gates permit one bounded executor."
+      },
+      {
+        "id": "verify-existing",
+        "next": "verify_original",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Recheck the exact original failing boundary on the integrated fix; verification scope authorizes no edits."
+      },
+      {
+        "id": "failed-fix",
+        "next": "debug",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "The original failure contradicts the fix model; invalidate affected evidence and investigate before further patches."
+      },
+      {
+        "id": "missing-reproduction",
+        "next": "blocked",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Original verification is unavailable; mocked success and compilation cannot establish VERIFIED or COMPLETE."
+      },
+      {
+        "id": "restore-docs",
+        "next": "report",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Report that accurately documented behavior was restored and needs no process rewrite; other lifecycle gates are not established."
+      },
+      {
+        "id": "changed-docs",
+        "next": "docs",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "refresh",
+        "reason": "Refresh the materially changed existing process documentation before declaring COMPLETE; documentation writes are authorized."
+      },
+      {
+        "id": "bug-review",
+        "next": "review",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Review shared-consumer regression risk and required evidence; review-only scope permits findings, not fixes."
+      },
+      {
+        "id": "executor-mismatch",
+        "next": "debug",
+        "may_implement": false,
+        "may_complete": false,
+        "execution": "none",
+        "process_docs": "none",
+        "reason": "Stop dependent execution and return contradictory producer evidence to parent root-cause investigation."
+      }
+    ]
+  }
+}

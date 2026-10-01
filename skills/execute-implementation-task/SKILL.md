@@ -11,7 +11,7 @@ For small bounded work, the approved plan may be a compact task definition conta
 
 ## Context and readiness
 
-Use the shared toolkit context resolver when available. Until then, preserve the project discovery and precedence in [README](../../README.md#project-resolution-precedence): applicable host instructions, repository/override/nested instructions, `.ai/project.json` configured paths, guardrails, applicable workflows, documentation policy and this skill's overrides. Honor each participating repository's permissions; do not invent policy or scaffold a missing profile. Use the packet's resolved context as a starting point and verify applicable target instructions and operation gates locally.
+Follow [shared project context](../../docs/PROJECT-CONTEXT.md). Use packet context as a starting point and verify target instructions and operation gates locally.
 
 Before editing, confirm the assigned plan revision/scope is approved, dependencies are ready, targets/write ownership are clear, and required consumed contracts exist. Confirm the actual workspace/branch and preserve pre-existing changes. If the packet lacks required information, return BLOCKED with the exact gap. Load applicable project implementation skills for assigned technology/responsibility; generic execution rules do not replace them.
 

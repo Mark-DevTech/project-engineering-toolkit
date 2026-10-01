@@ -1,4 +1,57 @@
 {
   "schema_version": 1,
-  "processes": []
+  "processes": [
+    {
+      "id": "list-tasks",
+      "title": "List Tasks",
+      "status": "current",
+      "aliases": [
+        "task visibility",
+        "list tasks",
+        "my active tasks"
+      ],
+      "domains": [
+        "tasks"
+      ],
+      "roles": [
+        "task owner"
+      ],
+      "layers": [
+        "application"
+      ],
+      "keywords": [
+        "owner_id",
+        "archived",
+        "visibility",
+        "list_tasks"
+      ],
+      "entry_points": [
+        "src/tasks.py"
+      ],
+      "related_processes": [],
+      "sources": [
+        {
+          "path": "src/tasks.py",
+          "symbols": [
+            "Task",
+            "list_tasks"
+          ]
+        },
+        {
+          "path": "tests/test_tasks.py",
+          "symbols": [
+            "TaskVisibilityTests"
+          ]
+        }
+      ],
+      "documents": {
+        "overview": "README.md"
+      },
+      "last_verified": {
+        "commit": null,
+        "date": "2026-09-30"
+      },
+      "path": "list-tasks/README.md"
+    }
+  ]
 }

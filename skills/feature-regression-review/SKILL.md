@@ -9,7 +9,7 @@ Identify existing project behavior that a proposed or implemented feature could 
 
 ## Project context
 
-1. Identify participating repository roots and applicable instructions. Use the toolkit's shared project-context resolver when available; until then, retain the existing handling: read applicable `AGENTS.md`/`AGENTS.override.md`, use `.ai/project.json` paths when present, and load only relevant guardrails, workflows, documentation policy, and skill overrides. Do not invent project rules.
+1. Follow [shared project context](../../docs/PROJECT-CONTEXT.md) for each participating repository; load only relevant rules.
 2. Follow resolved repository policy for commands, tests, data access, artifacts, and approvals. Preserve existing user changes.
 
 ## Review workflow

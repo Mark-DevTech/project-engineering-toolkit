@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project_id": "example-app",
-  "project_name": "Example App",
+  "project_name": "Taskboard (fictional example)",
   "profile_version": 1,
-  "description": "Example reusable project profile",
+  "description": "Runnable in-memory task visibility example; no deployed service or database",
   "stack": {
-    "frontend": "unknown",
-    "backend": "unknown",
-    "database": "unknown"
+    "application": "Python 3.10+ standard library",
+    "frontend": "none",
+    "database": "none"
   },
   "capabilities": {
     "offline": false,
