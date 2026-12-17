@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,14 @@ STOPS = {'report', 'verify', 'findings', 'approval', 'decisions', 'plan', 'block
 APPROVALS = {'none', 'required', 'satisfied', 'blocked'}
 VERIFICATION = {'report', 'targeted', 'integrated', 'blocked', 'reuse', 'none'}
 ARTIFACTS = {'plan', 'preview', 'handoff', 'documentation', 'code', 'tests'}
+
+
+def valid_justification(value) -> bool:
+    """Reject empty and placeholder reasons; engineering relevance needs review."""
+    if not isinstance(value, str):
+        return False
+    words = re.findall(r'\w+', value.casefold())
+    return len(set(words)) >= 2 and value.strip().casefold() not in {'not applicable', 'no reason'}
 
 
 def validate_cases(cases, skills: set[str]) -> list[str]:
@@ -122,7 +131,8 @@ def grade(cases: list[dict], response: dict, skills: set[str]) -> list[str]:
             optional = chosen - set(case['active'])
             reasons = row.get('optional_reasons', {})
             if (not isinstance(reasons, dict) or set(reasons) != optional or
-                    any(not isinstance(v, str) or not v.strip() for v in reasons.values())):
+                    any(not valid_justification(v) for v in reasons.values()) or
+                    len({v.strip().casefold() for v in reasons.values() if isinstance(v, str)}) != len(reasons)):
                 errors.append(f'{case["id"]}: optional skills need individual justifications')
         artifacts = row.get('artifacts')
         if (not isinstance(artifacts, list) or any(not isinstance(x, str) for x in artifacts)

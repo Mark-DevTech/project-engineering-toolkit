@@ -6,11 +6,13 @@
 
 The grader checks declared levels, skill boundaries, execution choice and stopping point. Review the rationale against each case's evidence, permitted actions and verification manually. This is decision-only evaluation and does not measure actual tool calls, token use, runtime activation or task quality. No model is called by this utility.
 
+Received-feedback assessment permits direct reasoning or a justified `feature-regression-review` activation. The grader checks individual reasons are present. Review their engineering relevance manually. Review-only requests cannot authorize implementation. For a controlled pilot, record actual skill activations and unnecessary activations, model requests, tool calls, repeated reads, agents, discovery bytes, task quality and regression detection. Record input, cached and uncached input, and output tokens only when observable. Mark missing measurements as unobserved and obtain authorization before paid calls.
+
 Schema 2 treats `active` as required, `optional` as permitted with individual `optional_reasons`, and `inactive` as prohibited. Other skills are rejected unless `allow_other_skills` is explicitly enabled. Responses also declare `approval`, `implementation`, `artifacts` and `verification_mode`. These are checked against case expectations. Reason text and the quality of evidence require human review. Schema 1 responses lack required fields and must be reviewed before conversion.
 
 ## Local performance evidence
 
-Run `python scripts/benchmark_local.py --documents 120 --limit 5` or use 1200 documents for a larger synthetic library. The utility reports elapsed time, result counts and UTF-8 JSON sizes for full and focused discovery. Both modes parse the selected files. Timings depend on the filesystem and machine. No model or network is used.
+Run `python scripts/benchmark_local.py --documents 129 --limit 5` or use 1200 documents for a larger synthetic library. The utility reports elapsed time, result counts, UTF-8 JSON sizes, metadata reads and warning counts for full and focused discovery. Both modes parse the selected files. Timings depend on the filesystem and machine. Output bytes do not establish token or subscription savings. No model or network is used.
 
 One local Windows run compared the v0.8.0 discovery script at `e7d866c` with v0.8.1 on the same 1,200 synthetic documents. Full baseline output contained 1,200 proposals and 898,487 stdout bytes in 4.917 seconds. Focused output contained 5 proposals and 1,431 bytes in 5.172 seconds. The modes return different amounts of information. This run demonstrates smaller output for focused retrieval and provides no evidence of a processing speedup. Both parse the selected files.
 

@@ -14,5 +14,5 @@
     {"path": "path/to/source", "symbols": ["SymbolName"]}
   ],
   "documents": {"overview": "README.md"},
-  "last_verified": {"commit": null, "date": null}
+  "last_verified": {"commit": null, "date": null, "evidence": []}
 }

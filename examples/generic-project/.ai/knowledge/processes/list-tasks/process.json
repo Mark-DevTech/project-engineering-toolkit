@@ -15,5 +15,5 @@
     {"path": "tests/test_tasks.py", "symbols": ["TaskVisibilityTests"]}
   ],
   "documents": {"overview": "README.md"},
-  "last_verified": {"commit": null, "date": "2026-09-30"}
+  "last_verified": {"commit": null, "date": "2026-09-30", "evidence": ["Example source review of list_tasks and TaskVisibilityTests"]}
 }

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, ROOT/path)

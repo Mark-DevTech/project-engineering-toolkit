@@ -8,6 +8,9 @@ from pathlib import Path
 import re
 import sys
 
+sys.dont_write_bytecode = True
+from process_index_validation import document_path, index_shape, knowledge_confidence
+
 STOP = {'the', 'a', 'an', 'to', 'of', 'for', 'and', 'in', 'is', 'on', 'how', 'does', 'what'}
 
 
@@ -81,14 +84,26 @@ def main() -> int:
     parser.add_argument('index', type=Path)
     parser.add_argument('query')
     parser.add_argument('--limit', type=int, default=5)
+    parser.add_argument('--process-root', type=Path, help='Process library root for a relocated index')
     args = parser.parse_args()
     try:
         data = json.loads(args.index.read_text(encoding='utf-8'))
-        for value, entry in rank(data, args.query, args.limit):
+        if isinstance(data, dict):
+            problems = index_shape(data)
+            if problems:
+                raise ValueError('; '.join(problems))
+        ranked = rank(data, args.query, args.limit)
+        if isinstance(data, dict):
+            root = (args.process_root or args.index.parent).resolve()
+            for _, entry in ranked:
+                if not document_path(root, entry['path']).is_file():
+                    raise ValueError(f'Stale indexed document: {entry["path"]}; validate the index or use focused discovery')
+        for value, entry in ranked:
             print(json.dumps({
                 'score': round(value, 2), 'id': entry.get('id'), 'title': entry.get('title'),
                 'status': entry.get('status'), 'path': entry.get('path'),
                 'last_verified': entry.get('last_verified'),
+                'confidence': knowledge_confidence(entry) if isinstance(data, dict) else 'unverified',
             }, ensure_ascii=False))
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         print(f'ERROR: {exc}', file=sys.stderr)

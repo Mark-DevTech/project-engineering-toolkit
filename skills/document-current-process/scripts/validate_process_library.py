@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
-from process_index_validation import document_path, scan_records, validate_index
+from process_index_validation import document_path, scan_records, validate_index, verification_warnings
 
 
 def validate(root: Path, repo: Path | None = None, check_sources: bool = False):
@@ -23,6 +23,7 @@ def validate(root: Path, repo: Path | None = None, check_sources: bool = False):
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         return [str(exc)], warnings, 0
     for pid, (path, data) in records.items():
+        warnings.extend(f'{path}: {message}' for message in verification_warnings(data))
         for related in data.get('related_processes') or []:
             if related not in records:
                 warnings.append(f'{path}: related process not found: {related}')

@@ -14,7 +14,7 @@
     "skills/create-implementation-plan/references/process-retrieval.md": {
       "source": "docs/PROCESS-RETRIEVAL.md",
       "transform": "retrieval",
-      "sha256": "ee96880eea067219c5ca255bcbd5b2a9cfbec4d77af10db506521fc1ffd8f880"
+      "sha256": "c2696d4795cd1fecdc08c21d57f8c2abba5f655b554bba56d332b217c4d0d9da"
     },
     "skills/create-implementation-plan/references/project-context.md": {
       "source": "docs/PROJECT-CONTEXT.md",
@@ -26,10 +26,15 @@
       "transform": "reference",
       "sha256": "785d84eda591a53ed4a789e6098532c75d0829a022b86108366635c064fa8a45"
     },
+    "skills/create-implementation-plan/scripts/process_index_validation.py": {
+      "source": "scripts/process_index_validation.py",
+      "transform": "copy",
+      "sha256": "0b3a91ada69b8dbe7c11294468d6a61da53a8c786749214b4439084af5c9c2f8"
+    },
     "skills/create-implementation-plan/scripts/query_process_index.py": {
       "source": "scripts/query_process_index.py",
       "transform": "copy",
-      "sha256": "3541f300a0cd71477fc8bb02ea1fc882b1333516d290ff2a1edc669224b98613"
+      "sha256": "d42d67541b1f5491a5e1b26245a7fa005fe59ab13cd04b96413b5e3a65b94585"
     },
     "skills/create-implementation-plan/scripts/resolve_project_context.py": {
       "source": "scripts/resolve_project_context.py",
@@ -39,7 +44,7 @@
     "skills/debug-root-cause/references/process-retrieval.md": {
       "source": "docs/PROCESS-RETRIEVAL.md",
       "transform": "retrieval",
-      "sha256": "ee96880eea067219c5ca255bcbd5b2a9cfbec4d77af10db506521fc1ffd8f880"
+      "sha256": "c2696d4795cd1fecdc08c21d57f8c2abba5f655b554bba56d332b217c4d0d9da"
     },
     "skills/debug-root-cause/references/project-context.md": {
       "source": "docs/PROJECT-CONTEXT.md",
@@ -51,10 +56,15 @@
       "transform": "reference",
       "sha256": "785d84eda591a53ed4a789e6098532c75d0829a022b86108366635c064fa8a45"
     },
+    "skills/debug-root-cause/scripts/process_index_validation.py": {
+      "source": "scripts/process_index_validation.py",
+      "transform": "copy",
+      "sha256": "0b3a91ada69b8dbe7c11294468d6a61da53a8c786749214b4439084af5c9c2f8"
+    },
     "skills/debug-root-cause/scripts/query_process_index.py": {
       "source": "scripts/query_process_index.py",
       "transform": "copy",
-      "sha256": "3541f300a0cd71477fc8bb02ea1fc882b1333516d290ff2a1edc669224b98613"
+      "sha256": "d42d67541b1f5491a5e1b26245a7fa005fe59ab13cd04b96413b5e3a65b94585"
     },
     "skills/debug-root-cause/scripts/resolve_project_context.py": {
       "source": "scripts/resolve_project_context.py",
@@ -69,17 +79,17 @@
     "skills/document-current-process/scripts/discover_process_docs.py": {
       "source": "scripts/discover_process_docs.py",
       "transform": "copy",
-      "sha256": "ef9439c8d353f68f154d35fd65bc95c7879b826dc383a4fef14cb7488822513b"
+      "sha256": "956be2f277bf3a66cc5f8428f6191463353f4bd3bb98d0443074e3e9e73ee144"
     },
     "skills/document-current-process/scripts/process_index_validation.py": {
       "source": "scripts/process_index_validation.py",
       "transform": "copy",
-      "sha256": "61f4b0f2fdec43d5c096615f4437a8db6e1ee0892131b9982d4dc81e2ca59f83"
+      "sha256": "0b3a91ada69b8dbe7c11294468d6a61da53a8c786749214b4439084af5c9c2f8"
     },
     "skills/document-current-process/scripts/query_process_index.py": {
       "source": "scripts/query_process_index.py",
       "transform": "copy",
-      "sha256": "3541f300a0cd71477fc8bb02ea1fc882b1333516d290ff2a1edc669224b98613"
+      "sha256": "d42d67541b1f5491a5e1b26245a7fa005fe59ab13cd04b96413b5e3a65b94585"
     },
     "skills/document-current-process/scripts/resolve_project_context.py": {
       "source": "scripts/resolve_project_context.py",
@@ -129,12 +139,17 @@
     "skills/find-project-process/scripts/discover_process_docs.py": {
       "source": "scripts/discover_process_docs.py",
       "transform": "copy",
-      "sha256": "ef9439c8d353f68f154d35fd65bc95c7879b826dc383a4fef14cb7488822513b"
+      "sha256": "956be2f277bf3a66cc5f8428f6191463353f4bd3bb98d0443074e3e9e73ee144"
+    },
+    "skills/find-project-process/scripts/process_index_validation.py": {
+      "source": "scripts/process_index_validation.py",
+      "transform": "copy",
+      "sha256": "0b3a91ada69b8dbe7c11294468d6a61da53a8c786749214b4439084af5c9c2f8"
     },
     "skills/find-project-process/scripts/query_process_index.py": {
       "source": "scripts/query_process_index.py",
       "transform": "copy",
-      "sha256": "3541f300a0cd71477fc8bb02ea1fc882b1333516d290ff2a1edc669224b98613"
+      "sha256": "d42d67541b1f5491a5e1b26245a7fa005fe59ab13cd04b96413b5e3a65b94585"
     },
     "skills/find-project-process/scripts/resolve_project_context.py": {
       "source": "scripts/resolve_project_context.py",
@@ -154,7 +169,7 @@
     "skills/validate-project-profile/scripts/process_index_validation.py": {
       "source": "scripts/process_index_validation.py",
       "transform": "copy",
-      "sha256": "61f4b0f2fdec43d5c096615f4437a8db6e1ee0892131b9982d4dc81e2ca59f83"
+      "sha256": "0b3a91ada69b8dbe7c11294468d6a61da53a8c786749214b4439084af5c9c2f8"
     }
   }
 }

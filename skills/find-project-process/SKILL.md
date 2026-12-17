@@ -22,6 +22,6 @@ Follow [shared project context](references/project-context.md) before substantia
 6. Warn when documentation is stale/unverified or when referenced sources no longer exist.
 7. Do not treat the process document as proof of current runtime behavior without validation when the user is asking a factual debugging/change question.
 
-If the index is large and shell/Python execution is permitted, use `scripts/query_process_index.py` for deterministic ranking.
+If shell/Python execution is permitted, query the index with `python <skill-root>/scripts/query_process_index.py <index> "<terms>" --limit 5`.
 
-If structured results are absent or stale, inspect configured Markdown maps or run `scripts/discover_process_docs.py <repo-root> <relative-doc-root>` on a narrow root when permitted. Treat proposals and shared links as unverified navigation. Do not write metadata during a lookup.
+If structured results are absent or stale, inspect a relevant Markdown map or run `python <skill-root>/scripts/discover_process_docs.py <repo-root> <relative-doc-root> --query "<terms>" --limit 5 --compact`. Try a related alias or source symbol when no useful results appear. Expand only for unresolved evidence. Treat proposals and shared links as unverified navigation. Do not write metadata during a lookup.

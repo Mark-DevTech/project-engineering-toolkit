@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date
 from pathlib import Path, PurePosixPath
 import re
 
@@ -15,7 +16,8 @@ ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 
 
 def relative_path(value) -> bool:
-    if not isinstance(value, str) or not value or '\\' in value or ':' in value:
+    if (not isinstance(value, str) or not value or '\\' in value or ':' in value
+            or any(ord(char) < 32 for char in value)):
         return False
     path = PurePosixPath(value)
     return not path.is_absolute() and all(part not in ('', '.', '..') for part in value.split('/'))
@@ -51,17 +53,18 @@ def metadata_files(root: Path):
             yield path
 
 
-def check_entry(entry) -> list[str]:
+def check_entry(entry, *, indexed=False) -> list[str]:
     if not isinstance(entry, dict):
         return ['process entry must be an object']
     errors = []
-    if 'schema_version' in entry and (type(entry['schema_version']) is not int or entry['schema_version'] != 1):
+    if (not indexed or 'schema_version' in entry) and (
+            type(entry.get('schema_version')) is not int or entry['schema_version'] != 1):
         errors.append('unsupported process metadata schema_version')
     if not isinstance(entry.get('id'), str) or not ID.fullmatch(entry['id']):
         errors.append('invalid process id; use lowercase kebab-case')
     if not isinstance(entry.get('title'), str) or not entry['title'].strip():
         errors.append('missing process title')
-    if entry.get('status') not in STATUSES:
+    if not isinstance(entry.get('status'), str) or entry['status'] not in STATUSES:
         errors.append('invalid process status')
     documents = entry.get('documents')
     if not isinstance(documents, dict) or not relative_path(documents.get('overview')):
@@ -78,8 +81,63 @@ def check_entry(entry) -> list[str]:
             ('symbols' in s and (not isinstance(s['symbols'], list) or
                                  any(not isinstance(x, str) for x in s['symbols']))) for s in sources)):
         errors.append('invalid sources')
-    if entry.get('last_verified') is not None and not isinstance(entry['last_verified'], dict):
-        errors.append('invalid last_verified')
+    verified = entry.get('last_verified')
+    if verified is not None:
+        if not isinstance(verified, dict):
+            errors.append('invalid last_verified')
+        else:
+            for field in ('commit', 'date'):
+                value = verified.get(field)
+                if value is not None and (not isinstance(value, str) or not value.strip()):
+                    errors.append(f'invalid last_verified.{field}')
+            value = verified.get('date')
+            if isinstance(value, str):
+                try:
+                    if date.fromisoformat(value).isoformat() != value:
+                        raise ValueError()
+                except ValueError:
+                    errors.append('invalid last_verified.date; use YYYY-MM-DD')
+            evidence = verified.get('evidence')
+            if evidence is not None and (not isinstance(evidence, list) or any(
+                    not isinstance(item, str) or not item.strip() for item in evidence)):
+                errors.append('invalid last_verified.evidence')
+    return errors
+
+
+def verification_warnings(entry: dict) -> list[str]:
+    """Qualify recorded evidence without asserting current source or runtime correctness."""
+    if entry.get('status') != 'current':
+        return []
+    verified = entry.get('last_verified') or {}
+    if not isinstance(verified, dict):
+        verified = {}
+    warnings = []
+    if not entry.get('sources'):
+        warnings.append('current record has no source references')
+    if not verified.get('date'):
+        warnings.append('current record has no verification date')
+    if not (verified.get('commit') or verified.get('evidence')):
+        warnings.append('current record has no verification revision or alternative evidence')
+    return warnings
+
+
+def knowledge_confidence(entry: dict) -> str:
+    """Describe metadata evidence only. Source and runtime checks remain separate."""
+    if entry.get('status') != 'current':
+        return entry.get('status', 'unverified')
+    return 'incomplete' if verification_warnings(entry) else 'evidence-recorded'
+
+
+def record_errors(path: Path, data) -> list[str]:
+    errors = check_entry(data)
+    if errors:
+        return errors
+    for value in data['documents'].values():
+        try:
+            if not document_path(path.parent, value).is_file():
+                errors.append(f'missing document {value}')
+        except (ValueError, OSError, RuntimeError) as exc:
+            errors.append(str(exc))
     return errors
 
 
@@ -87,18 +145,19 @@ def scan_records(root: Path) -> dict:
     root = root.resolve()
     if not root.is_dir():
         raise ValueError('Process root does not exist')
-    records = {}
+    records, owners = {}, {}
     for path in metadata_files(root):
         data = json.loads(path.read_text(encoding='utf-8'))
-        errors = check_entry(data)
+        errors = record_errors(path, data)
         if errors:
             raise ValueError(f'{path}: {"; ".join(errors)}')
         pid = data['id']
         if pid in records:
             raise ValueError(f'duplicate process id: {pid}')
-        for value in data['documents'].values():
-            if not document_path(path.parent, value).is_file():
-                raise ValueError(f'{path}: missing document {value}')
+        overview = document_path(path.parent, data['documents']['overview']).resolve()
+        if overview in owners:
+            raise ValueError(f'Conflicting overview ownership: {path} and {owners[overview]}')
+        owners[overview] = path
         records[pid] = (path, data)
     return records
 
@@ -118,7 +177,7 @@ def index_shape(data) -> list[str]:
         return ['processes must be an array']
     errors, ids = [], set()
     for entry in data['processes']:
-        problems = check_entry(entry)
+        problems = check_entry(entry, indexed=True)
         if isinstance(entry, dict):
             if not set(FIELDS).issubset(entry):
                 problems.append('missing index entry fields')

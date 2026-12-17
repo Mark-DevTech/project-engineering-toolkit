@@ -23,7 +23,7 @@ Resume completed work; record gaps and justified skips. Requested-stage completi
 |---|---|---|
 | Context | Parent; [shared context](../docs/PROJECT-CONTEXT.md) | Effective host/project rules, paths, permissions and approvals for each repository. |
 | Requirements | Parent | Behavior, acceptance criteria, roles, inputs/outputs, preserved behavior, non-goals and constraints. Surface material product decisions before substantial exploration. |
-| Discovery | `find-project-process`; [retrieval rules](../docs/PROCESS-RETRIEVAL.md) | Closest validated processes; targeted discovery for unresolved boundaries. |
+| Discovery | `find-project-process` when needed; [retrieval rules](../docs/PROCESS-RETRIEVAL.md) | Reuse valid evidence, query the index, then use focused discovery for unresolved boundaries. |
 | Planning | `create-implementation-plan` | Non-trivial work: ready STEP-* / TEST-* plan, contracts, targets, dependencies, risks and gates. |
 | Optional proposed review | `feature-regression-review` (PROPOSED) | Cross-cutting/high-risk plans only; risks/checks return to planning. Skip for ordinary bounded work. |
 | Approval | Parent | Current plan/scope authorized and project gates satisfied. Existing authorization counts; proposed review is not approval. |

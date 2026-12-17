@@ -49,7 +49,10 @@
       },
       "last_verified": {
         "commit": null,
-        "date": "2026-09-30"
+        "date": "2026-09-30",
+        "evidence": [
+          "Example source review of list_tasks and TaskVisibilityTests"
+        ]
       },
       "path": "list-tasks/README.md"
     }

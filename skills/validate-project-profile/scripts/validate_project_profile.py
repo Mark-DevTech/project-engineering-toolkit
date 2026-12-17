@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
-from process_index_validation import document_path, scan_records, validate_index
+from process_index_validation import document_path, scan_records, validate_index, verification_warnings
 
 REQ_PATHS = ('guardrails', 'documentation', 'skill_overrides', 'workflow_dir',
              'process_library_root', 'process_index')
@@ -47,6 +47,7 @@ def validate(repo: Path, check_sources=False):
                 contents = json.loads(index.read_text(encoding='utf-8'))
                 errors.extend(validate_index(contents, root, records))
         for pid, (path, record) in records.items():
+            warnings.extend(f'{path}: {message}' for message in verification_warnings(record))
             for related in record.get('related_processes') or []:
                 if related not in records:
                     warnings.append(f'{path}: related process missing: {related}')

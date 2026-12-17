@@ -10,6 +10,10 @@ from pathlib import Path
 import re
 import sys
 
+sys.dont_write_bytecode = True
+from process_index_validation import (document_path, knowledge_confidence, record_errors,
+                                      verification_warnings)
+
 EXCLUDED = {
     '.git', '.svn', '.cache', '.venv', 'venv', 'node_modules', 'vendor',
     'dist', 'build', 'coverage', '__pycache__', 'secrets', 'credentials',
@@ -41,8 +45,54 @@ def safe_path(repo: Path, path: Path) -> Path | None:
     return absolute
 
 
+def ownership(repo: Path, files: set[Path], warnings: list[str], metrics=None) -> dict:
+    """Inspect only metadata in selected documents' ancestor directories."""
+    directories = {parent for path in files for parent in path.parents if parent.is_relative_to(repo)}
+    claims, ids = {}, {}
+    for directory in sorted(directories):
+        meta = directory / 'process.json'
+        if not meta.exists() and not meta.is_symlink():
+            continue
+        name = meta.relative_to(repo).as_posix()
+        if safe_path(repo, meta) is None:
+            warnings.append(f'Unsafe metadata path: {name}')
+            continue
+        try:
+            if metrics is not None:
+                metrics['metadata_reads'] += 1
+            data = json.loads(meta.read_text(encoding='utf-8'))
+            errors = record_errors(meta, data)
+            if errors:
+                warnings.append(f'Invalid metadata {name}: {"; ".join(errors)}')
+            overview = data.get('documents', {}).get('overview') if isinstance(data, dict) else None
+            try:
+                target = document_path(directory, overview)
+            except (ValueError, OSError, RuntimeError):
+                continue
+            if safe_path(repo, target) is None or target not in files:
+                continue
+            claims.setdefault(target, []).append((name, data, errors))
+            if not errors:
+                ids.setdefault(data['id'], []).append(target)
+                warnings.extend(f'{name}: {message}' for message in verification_warnings(data))
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            warnings.append(f'Cannot inspect metadata {name}: {exc}')
+    ambiguous_ids = {pid for pid, targets in ids.items() if len(targets) > 1}
+    result = {}
+    for target, owners in claims.items():
+        if len(owners) > 1 or any(not errors and data['id'] in ambiguous_ids for _, data, errors in owners):
+            names = ', '.join(name for name, _, _ in owners)
+            warnings.append(f'Ambiguous metadata ownership for {target.relative_to(repo)}: {names}; resolve duplicate claims or IDs')
+            result[target] = ('invalid-metadata', None, None)
+        else:
+            name, data, errors = owners[0]
+            result[target] = ('invalid-metadata' if errors else 'structured', name, None if errors else data)
+    return result
+
+
 def discover(repo: Path, roots: list[str], max_depth: int = 4, max_files: int = 500,
-             query: str | None = None, limit: int | None = None, compact: bool = False) -> dict:
+             query: str | None = None, limit: int | None = None, compact: bool = False,
+             metrics: dict | None = None) -> dict:
     repo = repo.resolve()
     if not repo.is_dir() or not roots or not 0 <= max_depth <= 20 or not 1 <= max_files <= 10000:
         raise ValueError('Provide a repository, explicit roots, depth 0-20 and file limit 1-10000')
@@ -79,6 +129,9 @@ def discover(repo: Path, roots: list[str], max_depth: int = 4, max_files: int = 
             pending.extend(reversed(children))
     if limited:
         warnings.append('File limit reached; narrow the roots or increase --max-files.')
+    if metrics is not None:
+        metrics.update(selected=len(files), markdown_parsed=0, metadata_reads=0, duplicate_metadata_reads=0)
+    owners = ownership(repo, files, warnings, metrics)
     proposals = []
     for path in sorted(files):
         rel = path.relative_to(repo).as_posix()
@@ -89,6 +142,8 @@ def discover(repo: Path, roots: list[str], max_depth: int = 4, max_files: int = 
                 continue
             raw = path.read_bytes()
             content = raw.decode('utf-8')
+            if metrics is not None:
+                metrics['markdown_parsed'] += 1
         except (OSError, UnicodeError) as exc:
             warnings.append(f'Cannot read {rel}: {exc}')
             continue
@@ -126,20 +181,21 @@ def discover(repo: Path, roots: list[str], max_depth: int = 4, max_files: int = 
             },
             'linked_documents': sorted(links), 'missing_references': sorted(missing),
         }
-        meta = safe_path(repo, path.parent / 'process.json')
-        if meta and meta.is_file():
-            try:
-                record = json.loads(meta.read_text(encoding='utf-8'))
-                if (record.get('documents') or {}).get('overview') == path.name:
-                    row.update(authority='structured', metadata=meta.relative_to(repo).as_posix(),
-                               structured_status=record.get('status'), structured_id=record.get('id'))
-            except (OSError, ValueError, AttributeError) as exc:
-                warnings.append(f'Cannot inspect metadata for {rel}: {exc}')
+        record = None
+        row['confidence'] = 'unverified'
+        if path in owners:
+            authority, name, record = owners[path]
+            row['authority'] = authority
+            if name:
+                row['metadata'] = name
+            if record:
+                row.update(structured_status=record['status'], structured_id=record['id'],
+                           confidence=knowledge_confidence(record))
         if query is not None:
             sys.dont_write_bytecode = True
             from query_process_index import score
-            searchable = {**row['proposed'], 'keywords': [content, rel],
-                          'sources': row['proposed']['sources']}
+            searchable = {**(record or row['proposed']),
+                          'keywords': [content, rel, *((record or {}).get('keywords') or [])]}
             row['score'] = score(searchable, query)
             if row['score'] <= 0:
                 continue
@@ -155,11 +211,16 @@ def discover(repo: Path, roots: list[str], max_depth: int = 4, max_files: int = 
             'document': row['document'], 'id': row.get('structured_id') or row['proposed']['id'],
             'title': row['proposed']['title'], 'kind': row['kind'], 'authority': row['authority'],
             'status': row.get('structured_status') if row['authority'] == 'structured' else 'unverified',
+            'confidence': row['confidence'],
             **({'score': row['score']} if 'score' in row else {}),
         } for row in proposals]
     scope = {'roots': sorted(str(safe_path(repo, repo / value).relative_to(repo).as_posix()) for value in roots),
              'max_depth': max_depth, 'max_files': max_files}
+    warning_count = len(warnings)
+    if compact and warning_count > 5:
+        warnings = [*warnings[:5], f'{warning_count - 5} more warnings; omit --compact for details.']
     return {'proposals': proposals, 'warnings': warnings, 'scope': scope,
+            'warning_count': warning_count,
             'complete': not warnings and query is None and limit is None and not compact}
 
 

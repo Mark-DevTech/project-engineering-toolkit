@@ -1,6 +1,6 @@
 {
   "name": "project-engineering-toolkit",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Project-aware engineering skills that load repository guardrails, workflows, documentation rules, and indexed process knowledge before planning, debugging, or documenting work.",
   "skills": "./skills/"
 }

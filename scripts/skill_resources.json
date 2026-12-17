@@ -1,5 +1,8 @@
 {
   "resources": [
+    {"skill": "find-project-process", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},
+    {"skill": "create-implementation-plan", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},
+    {"skill": "debug-root-cause", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},
     {"skill": "document-current-process", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},
     {"skill": "document-current-process", "source": "scripts/query_process_index.py", "destination": "scripts/query_process_index.py"},
     {"skill": "validate-project-profile", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},

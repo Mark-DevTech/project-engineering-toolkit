@@ -4,7 +4,7 @@
 
 Activate for explicit brainstorming or unresolved material design decisions. Skip clear corrections, approved plans and investigation-only requests. Return decisions and trade-offs without implementing. The 24 adaptive scenarios in `evals/adaptive-cases.json` cover these and related boundaries. See `evals/README.md` for offline evaluation limits.
 
-Check quick, standard and architectural decisions against the available evidence. Include existing functionality, no-change options, unnecessary infrastructure, one viable approach, competing architectures and invalidated assumptions. A technically sound recommendation may be defended when challenged. Review-feedback cases should cover guarded nulls, unreachable paths, resolved defects, preferences, unsuitable fixes and breaking changes outside scope.
+Check quick, standard and architectural decisions against the available evidence. Include existing functionality, no-change options, unnecessary infrastructure, one viable approach, competing architectures and invalidated assumptions. A technically sound recommendation may be defended when challenged. Review-feedback cases should cover guarded nulls, unreachable paths, resolved defects, preferences, unsuitable fixes and breaking changes outside scope. Direct assessment and justified review-skill activation are both permitted for the guarded-null case. Implementation remains unauthorized.
 
 ### Brainstorming cases
 

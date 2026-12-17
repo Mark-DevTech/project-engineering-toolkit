@@ -17,7 +17,7 @@ Follow [shared project context](references/project-context.md) before substantia
 ## Workflow
 
 1. Define the process boundary: trigger, actors/roles, starting state, success/end state, important failure exits, and directly related processes.
-2. Search the existing process index first. If the process already exists, use `refresh-process-documentation` rather than creating a duplicate unless the user requests a split.
+2. Reuse validated evidence and search the existing process index first. If the process already exists, use `refresh-process-documentation` rather than creating a duplicate unless the user requests a split.
 3. Trace only the relevant execution path. Identify actual entry points and implementation boundaries: UI/caller, application/service/API, persistence, events/jobs/integrations, offline/cache, and observability only when they participate.
 4. Record stable source references as `path + symbol`. Treat line numbers as optional navigation hints only.
 5. Separate factual behavior from unknowns. Do not put architecture recommendations or code-smell opinions into authoritative process behavior.
@@ -26,14 +26,18 @@ Follow [shared project context](references/project-context.md) before substantia
 8. Follow `.ai/documentation.md` for naming/location. Default process root is `.ai/knowledge/processes/`.
 9. Before writing files, follow repository approval rules. Documentation writes are mutations.
 10. After approved writes, preview `scripts/build_process_index.py <process-root> --dry-run`, then rebuild with `--replace` only if replacing an existing index is authorized. Run `scripts/validate_process_library.py` when permitted. Never claim validation passed if commands were not run.
-11. For legacy Markdown, use `scripts/discover_process_docs.py` on selected roots to preview provisional metadata. Preserve existing documents and records. Confirm process boundaries and references before creating metadata.
+11. For ordinary legacy lookups, use `python <skill-root>/scripts/discover_process_docs.py <repo-root> <relative-doc-root> --query "<terms>" --limit 5 --compact`. For an explicitly needed metadata preview, omit `--compact` and select the relevant files. Preserve existing documents and records. Confirm boundaries and references before creating metadata.
 
-## Required process.json fields
+## Process metadata fields
 
 - `schema_version`
 - `id` (stable kebab-case ID)
 - `title`
 - `status`: `current`, `stale`, `unverified`, or `deprecated`
+- `documents`: at least `{ "overview": "README.md" }`, relative to `process.json`
+
+Include these fields when applicable. Source references and verification evidence are recommended for current records.
+
 - `aliases`
 - `domains`
 - `roles`
@@ -42,8 +46,7 @@ Follow [shared project context](references/project-context.md) before substantia
 - `entry_points`
 - `related_processes`
 - `sources`: objects containing `path` and optional `symbols`
-- `documents`: at least `{ "overview": "README.md" }`
-- `last_verified`: commit and date when available
+- `last_verified`: date and commit when available, or documented alternative evidence for projects without Git. Record actual checks only.
 
 ## README content
 

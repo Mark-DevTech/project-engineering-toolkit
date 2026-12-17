@@ -25,7 +25,7 @@ Resume valid work. Record skips, confidence exceptions and gaps. Requested-scope
 |---|---|---|
 | Context | Parent; [shared context](../docs/PROJECT-CONTEXT.md) | Effective host/project rules, paths, permissions and approvals. |
 | Triage | Parent | Expected/actual behavior, user/process, environment, reproduction, errors and impact. Distinguish defect from unclear requirements, configuration/environment or unsupported use. Ask only blocking questions. |
-| Retrieval | `find-project-process`; [retrieval rules](../docs/PROCESS-RETRIEVAL.md) | Closest processes/prior investigations validated; targeted discovery for gaps. |
+| Retrieval | `find-project-process` when needed; [retrieval rules](../docs/PROCESS-RETRIEVAL.md) | Reuse valid evidence, query the index and use focused discovery for gaps. Validate relevant prior investigations. |
 | Cause | `debug-root-cause` | Failure, first failing boundary, violated invariant, causal evidence, alternatives and predicted fix effect. Use its confirmation criteria. |
 | Readiness | Parent; `create-implementation-plan` when needed | Bounded: compact targets/scope/contracts/checks/stop conditions. Non-trivial/cross-cutting: STEP-* / TEST-* plan. |
 | Approval | Parent | Current fix scope authorized and project gates satisfied. Existing authorization counts; investigation/review is not fix approval. |

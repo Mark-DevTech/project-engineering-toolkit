@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.2 - 2026-12-17
+
+- Default ordinary process lookup to focused compact discovery.
+- Align metadata validation and scoped nested overview ownership with discovery and structured queries.
+- Qualify incomplete verification evidence and preserve invalid documents as navigation.
+- Permit justified review skill activation for received feedback and tighten bounded bug routing.
+- Expand synthetic benchmarks and regression coverage without changing the process index schema.
+
 ## 0.8.1 - 2026-12-17
 
 - Guard index replacement with schema validation, complete discovery, explicit removal authorization and atomic writes.

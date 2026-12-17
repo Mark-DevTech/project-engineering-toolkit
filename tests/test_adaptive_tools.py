@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 BUILD = ROOT / 'skills/document-current-process/scripts/build_process_index.py'
 VALIDATE = BUILD.with_name('validate_process_library.py')
 
