@@ -129,7 +129,11 @@ Use `path + symbol` as the stable source identity. Line numbers can be navigatio
 
 ## Local installation
 
-The package includes a portable root `plugin.json` and a compatibility `.codex-plugin/plugin.json`.
+The package includes a portable root `plugin.json`, a compatibility `.codex-plugin/plugin.json`, and `.claude-plugin/plugin.json`. All three versions stay synchronized with the current changelog entry.
+
+For standalone installation, copy the entire `skills/<skill-name>/` folder into the host's skill directory. Its local references, scripts and assets travel with it; no parent toolkit tree is required for project-facing skills. Toolkit maintenance skills need the maintained source checkout as their editing target. Explicit plugin workflows require the full toolkit tree. See [host adapters and distribution](docs/HOST-ADAPTERS.md).
+
+Maintainers update canonical shared docs/scripts, run `python scripts/sync_skill_resources.py`, then `python scripts/validate_toolkit.py .`. Validation checks standalone resource synchronization and skill-local links. Run `python -m unittest discover -s tests` for regression tests, including isolated skill-folder checks.
 
 For a local marketplace, copy the plugin under a marketplace root and add an entry equivalent to `examples/marketplace.json`. The marketplace `source.path` must be relative to the marketplace root and start with `./`.
 

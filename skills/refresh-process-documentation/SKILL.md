@@ -10,7 +10,7 @@ Update existing process knowledge with the smallest source inspection needed to 
 
 ## Project context
 
-Follow [shared project context](../../docs/PROJECT-CONTEXT.md) before substantial work. Load only current-stage rules and relevant skill overrides.
+Follow [shared project context](references/project-context.md) before substantial work. Load only current-stage rules and relevant skill overrides.
 
 ## Workflow
 

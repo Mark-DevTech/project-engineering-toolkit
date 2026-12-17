@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 - 2026-10-01
+
+Added portable host adapters and shared context/retrieval utilities while preserving standalone skill installation.
+
+- Added the Claude plugin manifest, host adapter guidance, legacy profile path support, and workflow routing evaluation utilities.
+- Extracted shared project context, process retrieval, planning, and investigation references.
+- Restored self-contained skill references and query utilities; `scripts/sync_skill_resources.py` maintains skill-local copies from canonical sources, and validation rejects drift and links outside skill folders.
+- Synchronized all three manifests at `0.7.0`; validation now checks the Claude manifest and requires a changelog entry for the current version.
+- Removed the one-off refactor and workflow code-generation scripts from the plugin root.
+
 ## 0.6.0 - 2026-09-30
 
 Added generic bug resolution orchestration.

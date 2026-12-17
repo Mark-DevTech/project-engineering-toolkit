@@ -2,6 +2,12 @@
 
 Use these prompts in clean Work/Codex sessions after installing the plugin. The purpose is to verify skill activation boundaries as well as output quality.
 
+## Distribution regression checks
+
+Run `python scripts/validate_toolkit.py .` and `python -m unittest discover -s tests`. These deterministic checks cover all three manifest versions, the current changelog entry, standalone resource drift, Markdown links inside isolated skill folders, and isolated query commands. Shared sources are refreshed with `python scripts/sync_skill_resources.py`; `--check` reports drift without writing. They do not establish host runtime activation.
+
+For a standalone host trial, install one complete skill folder without the parent toolkit. Invoke its existing should-activate/should-not-activate cases below; required references and commands must resolve within that folder. Toolkit maintenance skills must separately locate their maintained source editing target. Explicit orchestrating workflows still require the full toolkit package.
+
 ## Bug Fix Workflow
 
 Explicitly select/reference `workflows/bug-fix.md`. These are semantic session/review cases, not automated execution results. Preserve the New Feature and skill activation boundaries below.

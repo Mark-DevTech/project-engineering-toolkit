@@ -9,7 +9,7 @@ Identify existing project behavior that a proposed or implemented feature could 
 
 ## Project context
 
-1. Follow [shared project context](../../docs/PROJECT-CONTEXT.md) for each participating repository; load only relevant rules.
+1. Follow [shared project context](references/project-context.md) for each participating repository; load only relevant rules.
 2. Follow resolved repository policy for commands, tests, data access, artifacts, and approvals. Preserve existing user changes.
 
 ## Review workflow

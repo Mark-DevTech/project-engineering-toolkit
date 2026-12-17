@@ -68,6 +68,7 @@ A skill change may require updates to:
 - `CHANGELOG.md`
 - `plugin.json`
 - `.codex-plugin/plugin.json`
+- `.claude-plugin/plugin.json`
 - shared docs, examples, scripts, or references
 - other skills that explicitly refer to the changed skill
 
@@ -94,7 +95,7 @@ Use semantic versioning for toolkit releases:
 
 For `0.x` development, still use the same intent: additions normally increment the minor version; fixes normally increment the patch version.
 
-Keep the version synchronized between `plugin.json` and `.codex-plugin/plugin.json`.
+Keep the version synchronized across `plugin.json`, `.codex-plugin/plugin.json`, and `.claude-plugin/plugin.json`, and add a matching `CHANGELOG.md` entry. When changing shared docs/scripts, run `python scripts/sync_skill_resources.py` to refresh standalone skill resources; the structural validator rejects stale copies and links outside skill folders.
 
 Do not publish, tag, push, or create a release unless the user explicitly requests it.
 

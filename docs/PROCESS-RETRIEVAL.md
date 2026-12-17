@@ -8,4 +8,4 @@ Retrieve before rediscovering. Validate before trusting. Scan only unresolved bo
 4. Follow related processes only for an evidenced crossed boundary or unresolved dependency. Retrieve relevant prior investigations as hypotheses, never current proof.
 5. Missing/stale docs permit targeted discovery with gaps reported. Do not force documentation creation or broad scans as a prerequisite.
 
-Old skill-local query commands remain compatibility wrappers. Distribute the full toolkit tree so shared scripts/references remain accessible.
+Skill-local query commands are self-contained copies synchronized from the canonical utility by `scripts/sync_skill_resources.py`. Copy the whole skill folder for standalone use; retain the full toolkit tree for plugin workflows.

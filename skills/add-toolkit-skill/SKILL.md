@@ -41,7 +41,7 @@ Before editing, read `<toolkit-root>/docs/TOOLKIT-SKILL-MAINTENANCE.md`.
    - Add the skill to `README.md`.
    - Add a `CHANGELOG.md` entry.
    - Propose the appropriate semantic version bump; adding a backward-compatible skill normally means a minor bump.
-   - Keep both plugin manifests synchronized.
+   - Keep `plugin.json`, `.codex-plugin/plugin.json`, and `.claude-plugin/plugin.json` synchronized.
 9. **Validate.**
    - Run `python scripts/validate_toolkit.py <toolkit-root>` when command policy permits.
    - Inspect the diff and manually review activation overlap using `EVALS.md`.

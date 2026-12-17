@@ -60,7 +60,7 @@ class ContextTests(unittest.TestCase):
                 context.resolve(root)
 
 class QueryCompatibilityTests(unittest.TestCase):
-    def test_wrappers_match_canonical_ranking(self):
+    def test_skill_copies_match_canonical_ranking(self):
         index = ROOT/'examples/generic-project/.ai/knowledge/processes/index.json'
         paths = ['scripts/query_process_index.py'] + [f'skills/{name}/scripts/query_process_index.py' for name in ('find-project-process','debug-root-cause','create-implementation-plan')]
         results = [subprocess.run([sys.executable,str(ROOT/path),str(index),'list tasks','--limit','1'],check=True,capture_output=True,text=True).stdout for path in paths]

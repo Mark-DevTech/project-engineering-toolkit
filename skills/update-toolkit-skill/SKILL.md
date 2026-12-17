@@ -36,7 +36,7 @@ Before editing, read `<toolkit-root>/docs/TOOLKIT-SKILL-MAINTENANCE.md`.
 7. **Update release metadata.**
    - Update README when capability or usage changed.
    - Add a concise `CHANGELOG.md` entry.
-   - Propose patch/minor/major bump according to `docs/TOOLKIT-SKILL-MAINTENANCE.md` and synchronize both manifests.
+   - Propose patch/minor/major bump according to `docs/TOOLKIT-SKILL-MAINTENANCE.md` and synchronize all three manifests.
 8. **Validate.**
    - Run `python scripts/validate_toolkit.py <toolkit-root>` when allowed.
    - Inspect the diff for unrelated changes.

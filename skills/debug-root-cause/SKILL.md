@@ -12,11 +12,11 @@ Keep symptoms, mechanisms, hypotheses, and confirmed causes separate. A suspicio
 
 ## Project context
 
-Follow [shared project context](../../docs/PROJECT-CONTEXT.md) before substantial work. Load only current-stage rules and relevant skill overrides.
+Follow [shared project context](references/project-context.md) before substantial work. Load only current-stage rules and relevant skill overrides.
 
 ## Process retrieval
 
-Follow [shared process retrieval](../../docs/PROCESS-RETRIEVAL.md). Reuse validated evidence; scan only unresolved boundaries.
+Follow [shared process retrieval](references/process-retrieval.md). Reuse validated evidence; scan only unresolved boundaries.
 
 ## Execute the skill
 

@@ -5,13 +5,13 @@ description: Execute an explicitly assigned bounded implementation task or task 
 
 # Execute Implementation Task
 
-Own execution of one assigned task/group, with task-local verification and a structured result. The parent owns graph scheduling, cross-task decisions and integration. Follow [implementation task handoff](../../docs/IMPLEMENTATION-TASK-CONTRACT.md); do not load the entire plan/library by default.
+Own execution of one assigned task/group, with task-local verification and a structured result. The parent owns graph scheduling, cross-task decisions and integration. Follow [implementation task handoff](references/implementation-task-contract.md); do not load the entire plan/library by default.
 
 For small bounded work, the approved plan may be a compact task definition containing targets, contracts/invariants, permitted scope, verification and stop conditions. This does not authorize unapproved or unbounded coding. For bug tasks, validate supplied cause assumptions and original-failure checks; contradictions return BLOCKED to the parent for investigation.
 
 ## Context and readiness
 
-Follow [shared project context](../../docs/PROJECT-CONTEXT.md). Use packet context as a starting point and verify target instructions and operation gates locally.
+Follow [shared project context](references/project-context.md). Use packet context as a starting point and verify target instructions and operation gates locally.
 
 Before editing, confirm the assigned plan revision/scope is approved, dependencies are ready, targets/write ownership are clear, and required consumed contracts exist. Confirm the actual workspace/branch and preserve pre-existing changes. If the packet lacks required information, return BLOCKED with the exact gap. Load applicable project implementation skills for assigned technology/responsibility; generic execution rules do not replace them.
 

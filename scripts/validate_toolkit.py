@@ -13,6 +13,8 @@ import re
 import sys
 from pathlib import Path
 
+from sync_skill_resources import expected_resources
+
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
@@ -20,7 +22,11 @@ FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 
 def load_json(path: Path, errors: list[str]):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(value, dict):
+            errors.append(f"JSON manifest must be an object: {path}")
+            return None
+        return value
     except FileNotFoundError:
         errors.append(f"Missing required file: {path}")
     except json.JSONDecodeError as exc:
@@ -61,9 +67,12 @@ def main() -> int:
     warnings: list[str] = []
 
     manifest = load_json(root / "plugin.json", errors)
-    overlay = load_json(root / ".codex-plugin" / "plugin.json", errors)
+    overlays = {
+        path: load_json(root / path, errors)
+        for path in (".codex-plugin/plugin.json", ".claude-plugin/plugin.json")
+    }
 
-    if manifest:
+    if manifest is not None:
         if manifest.get("name") != "project-engineering-toolkit":
             errors.append("plugin.json name must be 'project-engineering-toolkit'")
         version = manifest.get("version")
@@ -72,14 +81,26 @@ def main() -> int:
     else:
         version = None
 
-    if overlay:
+    for path, overlay in overlays.items():
+        if overlay is None:
+            continue
         if overlay.get("name") != "project-engineering-toolkit":
-            errors.append(".codex-plugin/plugin.json name must be 'project-engineering-toolkit'")
+            errors.append(f"{path} name must be 'project-engineering-toolkit'")
+        overlay_version = overlay.get("version")
+        if not isinstance(overlay_version, str) or not SEMVER_RE.match(overlay_version):
+            errors.append(f"{path} has invalid semantic version: {overlay_version!r}")
         if version and overlay.get("version") != version:
             errors.append(
                 "Manifest version mismatch: plugin.json="
-                f"{version!r}, .codex-plugin/plugin.json={overlay.get('version')!r}"
+                f"{version!r}, {path}={overlay.get('version')!r}"
             )
+
+    changelog_path = root / "CHANGELOG.md"
+    changelog = changelog_path.read_text(encoding="utf-8") if changelog_path.is_file() else ""
+    if not changelog:
+        errors.append("Missing or empty CHANGELOG.md")
+    elif isinstance(version, str) and not re.search(rf"^## {re.escape(version)}(?:\s|$)", changelog, re.M):
+        errors.append(f"CHANGELOG.md has no entry for current version: {version}")
 
     skills_dir = root / "skills"
     if not skills_dir.is_dir():
@@ -203,6 +224,23 @@ def main() -> int:
             target = link.split("#", 1)[0]
             if not (document_path.parent / target).is_file():
                 errors.append(f"Broken local link in {document_path.relative_to(root)}: {link}")
+
+    # Every installable folder must retain its own resources and local links.
+    try:
+        for path, expected in expected_resources(root).items():
+            if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+                errors.append(f"Stale skill resource: {path.relative_to(root)}; run scripts/sync_skill_resources.py")
+    except OSError as exc:
+        errors.append(f"Cannot validate standalone skill resources: {exc}")
+    skill_folders = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []
+    for folder in skill_folders:
+        for document_path in folder.rglob("*.md"):
+            for link in re.findall(r"\[[^\]]*\]\(([^)]+)\)", document_path.read_text(encoding="utf-8")):
+                if "://" in link or link.startswith("#"):
+                    continue
+                target = (document_path.parent / link.split("#", 1)[0]).resolve()
+                if not target.is_relative_to(folder.resolve()) or not target.is_file():
+                    errors.append(f"Nonportable or broken skill link in {document_path.relative_to(root)}: {link}")
 
     print(f"Toolkit root: {root}")
     print(f"Skills found: {len(skill_names)}")

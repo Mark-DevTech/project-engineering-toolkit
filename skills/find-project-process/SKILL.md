@@ -10,7 +10,7 @@ Locate the smallest set of existing process documents that best explains the req
 
 ## Project context
 
-Follow [shared project context](../../docs/PROJECT-CONTEXT.md) before substantial work. Load only current-stage rules and relevant skill overrides.
+Follow [shared project context](references/project-context.md) before substantial work. Load only current-stage rules and relevant skill overrides.
 
 ## Retrieval
 
