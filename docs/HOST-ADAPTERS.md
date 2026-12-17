@@ -1,5 +1,7 @@
 # Host Adapters and Distribution
 
+Resource ownership is declared in `scripts/skill_resources.json`. Host-specific invocation controls remain optional. Validate portable activation descriptions in each supported host before relying on them.
+
 Portable core: `skills/`, `workflows/`, `docs/` and shared `scripts/`. For plugin installation and the explicit orchestrating workflows, retain the full tree. For standalone skill installation, copy the entire `skills/<skill-name>/` folder, including its `references/`, `scripts/` and `assets/`; copying only SKILL.md omits required resources. Each skill folder is self-contained. Maintenance skills still require a separately identified toolkit source checkout as their editing target. A host maps file reads, commands, approvals, agents and scoped instructions to its capabilities. Without agents, execute bounded groups sequentially.
 
 | Host | Packaging / instructions | Validation boundary |

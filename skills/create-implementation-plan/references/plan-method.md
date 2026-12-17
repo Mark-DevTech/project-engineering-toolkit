@@ -2,6 +2,8 @@
 
 Load when performing this skill; project context and retrieval are shared references.
 
+Scale the output to risk. For bounded work, a short scope, targets, invariants, checks and approval status can satisfy the plan. Use the detailed IDs and inventories below when complexity, handoff needs or project policy justify them. Reuse established evidence and decisions; resolve only material gaps.
+
 ## Workflow
 
 ### 1. Normalize the request
@@ -116,6 +118,6 @@ Before presenting the plan verify:
 
 ## Output
 
-Follow `.ai/documentation.md` for plan location and required metadata. If no policy exists, default to `docs/ai/plans/YYYY-MM-DD-<task-name>.md` when repository writes are authorized. If file creation requires approval, ask before writing; do not silently bypass a required file artifact with a chat-only substitute.
+Follow `.ai/documentation.md` for required plan locations and metadata. For a concise plan with no artifact requirement, respond in chat. For a formal plan, the fallback is `docs/ai/plans/YYYY-MM-DD-<task-name>.md` when writes are authorized. Ask before approval-gated writes and report any required artifact that remains blocked.
 
 In chat, summarize scope, readiness, unresolved items, highest risks, and the plan location. Stop after presenting the plan unless implementation is explicitly authorized.

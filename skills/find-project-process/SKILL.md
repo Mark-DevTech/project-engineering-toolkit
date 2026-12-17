@@ -23,3 +23,5 @@ Follow [shared project context](references/project-context.md) before substantia
 7. Do not treat the process document as proof of current runtime behavior without validation when the user is asking a factual debugging/change question.
 
 If the index is large and shell/Python execution is permitted, use `scripts/query_process_index.py` for deterministic ranking.
+
+If structured results are absent or stale, inspect configured Markdown maps or run `scripts/discover_process_docs.py <repo-root> <relative-doc-root>` on a narrow root when permitted. Treat proposals and shared links as unverified navigation. Do not write metadata during a lookup.

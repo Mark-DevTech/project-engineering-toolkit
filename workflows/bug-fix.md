@@ -1,5 +1,7 @@
 # Bug Fix Workflow
 
+Use the smallest investigation and verification scope that establishes the cause and checks affected behavior. Reuse valid reproduction and review evidence. Escalate when shared contracts or uncertain boundaries increase risk.
+
 Explicit orchestrator: workflow selects stages; skills own methods; evidence controls progression. Projects specialize through configured bug rules (default `.ai/workflows/bug.md`). Load only current-stage context and methods.
 
 ## Entry and stopping point

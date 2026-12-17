@@ -230,7 +230,7 @@ def main() -> int:
         for path, expected in expected_resources(root).items():
             if not path.is_file() or path.read_text(encoding="utf-8") != expected:
                 errors.append(f"Stale skill resource: {path.relative_to(root)}; run scripts/sync_skill_resources.py")
-    except OSError as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"Cannot validate standalone skill resources: {exc}")
     skill_folders = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []
     for folder in skill_folders:

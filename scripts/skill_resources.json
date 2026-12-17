@@ -1,0 +1,32 @@
+{
+  "resources": [
+    {"skill": "brainstorm-solution", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "brainstorm-solution", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "create-implementation-plan", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "create-implementation-plan", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "debug-root-cause", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "debug-root-cause", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "document-current-process", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "document-current-process", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "execute-implementation-task", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "execute-implementation-task", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "feature-regression-review", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "feature-regression-review", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "find-project-process", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "find-project-process", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "refresh-process-documentation", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
+    {"skill": "refresh-process-documentation", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
+    {"skill": "create-implementation-plan", "source": "scripts/query_process_index.py", "destination": "scripts/query_process_index.py"},
+    {"skill": "debug-root-cause", "source": "scripts/query_process_index.py", "destination": "scripts/query_process_index.py"},
+    {"skill": "find-project-process", "source": "scripts/query_process_index.py", "destination": "scripts/query_process_index.py"},
+    {"skill": "create-implementation-plan", "source": "docs/PROCESS-RETRIEVAL.md", "destination": "references/process-retrieval.md", "transform": "retrieval"},
+    {"skill": "debug-root-cause", "source": "docs/PROCESS-RETRIEVAL.md", "destination": "references/process-retrieval.md", "transform": "retrieval"},
+    {"skill": "execute-implementation-task", "source": "docs/IMPLEMENTATION-TASK-CONTRACT.md", "destination": "references/implementation-task-contract.md", "transform": "contract"},
+    {"skill": "find-project-process", "source": "scripts/discover_process_docs.py", "destination": "scripts/discover_process_docs.py"},
+    {"skill": "document-current-process", "source": "scripts/discover_process_docs.py", "destination": "scripts/discover_process_docs.py"},
+    {"skill": "create-implementation-plan", "source": "docs/ENGINEERING-VERIFICATION.md", "destination": "references/verification.md", "transform": "reference"},
+    {"skill": "debug-root-cause", "source": "docs/ENGINEERING-VERIFICATION.md", "destination": "references/verification.md", "transform": "reference"},
+    {"skill": "execute-implementation-task", "source": "docs/ENGINEERING-VERIFICATION.md", "destination": "references/verification.md", "transform": "reference"},
+    {"skill": "feature-regression-review", "source": "docs/ENGINEERING-VERIFICATION.md", "destination": "references/verification.md", "transform": "reference"}
+  ]
+}

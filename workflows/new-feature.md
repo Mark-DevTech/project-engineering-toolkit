@@ -1,5 +1,7 @@
 # New Feature Workflow
 
+Choose Light, Standard or Full scope from actual risk. Use `brainstorm-solution` for material unresolved decisions or an explicit brainstorming request. Skip it when requirements and an existing pattern settle the design. Pass resolved decisions to planning and resume approved work without repeating it.
+
 Explicit orchestrator: choose stages, gates, skills and evidence handoffs. Projects specialize through configured feature rules (default `.ai/workflows/feature.md`). Skills own methods; load only current-stage context/references.
 
 ## Entry and stopping point

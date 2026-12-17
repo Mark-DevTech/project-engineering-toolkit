@@ -1,5 +1,7 @@
 # Toolkit Skill Maintenance Rules
 
+Declare generated skill resources in `scripts/skill_resources.json`. Add or remove the mapping entries with the skill. The synchronizer requires an existing skill folder and rejects unsafe destinations. It reports orphan generated Markdown without deleting it. Run `--check` before release.
+
 These rules govern changes to the **Project Engineering Toolkit** itself. They do not govern project-specific `.ai/` profiles.
 
 ## 1. Resolve the source of truth first

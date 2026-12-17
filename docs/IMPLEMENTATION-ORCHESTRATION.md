@@ -1,5 +1,7 @@
 # Shared Implementation Orchestration
 
+Default to one executor. Reuse relevant context and verification evidence across groups while their scope and assumptions remain valid. Delegate only when the host and project permit it, independent work has meaningful benefit, and the parent can integrate the results.
+
 Used by [New Feature Workflow](../workflows/new-feature.md) and [Bug Fix Workflow](../workflows/bug-fix.md). Enter only with an approved, ready plan or compact bounded task definition and satisfied project operation gates. This reference owns shared parent scheduling and integration rules; `execute-implementation-task` owns task execution. It introduces no task runner or plan schema.
 
 ## Parent ownership and grouping

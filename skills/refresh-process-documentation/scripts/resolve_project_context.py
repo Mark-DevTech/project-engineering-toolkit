@@ -24,7 +24,7 @@ def resolve(repo: Path, workflows=(), skill=None, targets=()):
     root = repo.resolve()
     if not root.is_dir():
         raise ValueError('Repository root is not a directory')
-    profile_path = root / '.ai/project.json'
+    profile_path = inside(root, '.ai/project.json')
     profile = json.loads(profile_path.read_text(encoding='utf-8')) if profile_path.exists() else {}
     if not isinstance(profile, dict) or not isinstance(profile.get('paths', {}), dict):
         raise ValueError('Profile and paths must be objects')

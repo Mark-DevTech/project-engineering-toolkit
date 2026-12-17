@@ -1,5 +1,9 @@
 # Activation and Workflow Test Cases
 
+## brainstorm-solution
+
+Activate for explicit brainstorming or unresolved material design decisions. Skip clear corrections, approved plans and investigation-only requests. Return decisions and trade-offs without implementing. The 24 adaptive scenarios in `evals/adaptive-cases.json` cover these and related boundaries. See `evals/README.md` for offline evaluation limits.
+
 Use these prompts in clean Work/Codex sessions after installing the plugin. The purpose is to verify skill activation boundaries as well as output quality.
 
 ## Distribution regression checks

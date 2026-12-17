@@ -1,68 +1,97 @@
 #!/usr/bin/env python3
-"""Rank process-index entries for a text query using deterministic lexical signals."""
+"""Rank process-index entries using deterministic lexical and identifier signals."""
 from __future__ import annotations
-import argparse, json, re
+
+import argparse
+import json
 from pathlib import Path
+import re
+import sys
 
-TOKEN_RE = re.compile(r"[A-Za-z0-9_./:-]+")
+STOP = {'the', 'a', 'an', 'to', 'of', 'for', 'and', 'in', 'is', 'on', 'how', 'does', 'what'}
 
-def toks(s):
-    return {x.lower() for x in TOKEN_RE.findall(s or "") if len(x) > 1}
 
-def flatten(v):
-    if v is None: return []
-    if isinstance(v, str): return [v]
-    if isinstance(v, list):
-        out=[]
-        for x in v: out += flatten(x)
-        return out
-    if isinstance(v, dict):
-        out=[]
-        for k,x in v.items(): out += [str(k)] + flatten(x)
-        return out
-    return [str(v)]
+def words(value: str) -> list[str]:
+    value = re.sub(r'([A-Z]+)([A-Z][a-z])', r'\1 \2', value)
+    value = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', value)
+    return [word.lower() for word in re.findall(r'[A-Za-z0-9]+', value)
+            if word.lower() not in STOP]
 
-def score(entry, q, qt):
-    s=0.0
-    title=(entry.get('title') or '').lower()
-    aliases=[str(x).lower() for x in entry.get('aliases',[])]
-    if q == title: s += 50
-    if q in aliases: s += 45
-    if q and q in title: s += 20
-    if any(q and q in a for a in aliases): s += 16
-    weighted=[
-        (entry.get('domains',[]), 5),
-        (entry.get('keywords',[]), 4),
-        (entry.get('roles',[]), 3),
-        (entry.get('entry_points',[]), 8),
-        (entry.get('sources',[]), 8),
-        (entry.get('related_processes',[]), 2),
-        (entry.get('layers',[]), 1),
-    ]
-    for val,w in weighted:
-        et=toks(' '.join(flatten(val)))
-        s += len(qt & et)*w
-    return s
 
-def main():
-    ap=argparse.ArgumentParser()
-    ap.add_argument('index')
-    ap.add_argument('query')
-    ap.add_argument('--limit', type=int, default=5)
-    args=ap.parse_args()
-    data=json.loads(Path(args.index).read_text(encoding='utf-8'))
-    entries=data if isinstance(data,list) else data.get('processes', [])
-    q=args.query.lower().strip(); qt=toks(q)
-    ranked=[]
-    for e in entries:
-        sc=score(e,q,qt)
-        if sc>0: ranked.append((sc,e))
-    ranked.sort(key=lambda x:(-x[0], str(x[1].get('title',''))))
-    for sc,e in ranked[:args.limit]:
-        print(json.dumps({
-            'score': round(sc,2), 'id':e.get('id'), 'title':e.get('title'),
-            'status':e.get('status'), 'path':e.get('path'),
-            'last_verified':e.get('last_verified')
-        }, ensure_ascii=False))
+def flatten(value) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [part for item in value for part in flatten(item)]
+    if isinstance(value, dict):
+        return [part for item in value.values() for part in flatten(item)]
+    return []
 
-if __name__=='__main__': main()
+
+def score(entry: dict, query: str) -> float:
+    q = query.strip().lower()
+    qt = set(words(query))
+    if not q or not qt:
+        return 0
+    title = str(entry.get('title') or '')
+    aliases = flatten(entry.get('aliases'))
+    result = 0.0
+    if q == title.lower():
+        result += 100
+    if any(q == alias.lower() for alias in aliases):
+        result += 90
+    if q == str(entry.get('id') or '').lower():
+        result += 90
+    if q in title.lower():
+        result += 20
+    if any(q in alias.lower() for alias in aliases):
+        result += 16
+    normalized_query = words(query)
+    fields = (
+        ([title], 10), (aliases, 9), (flatten(entry.get('id')), 7),
+        (flatten(entry.get('entry_points')), 7), (flatten(entry.get('sources')), 7),
+        (flatten(entry.get('domains')), 5), (flatten(entry.get('keywords')), 4),
+        (flatten(entry.get('roles')), 3), (flatten(entry.get('related_processes')), 2),
+        (flatten(entry.get('layers')), 1),
+    )
+    for values, weight in fields:
+        tokens = set()
+        for value in values:
+            parts = words(value)
+            tokens.update(parts)
+            if parts == normalized_query:
+                result += weight
+        result += len(qt & tokens) * weight
+    return result
+
+
+def rank(data, query: str, limit: int = 5) -> list[tuple[float, dict]]:
+    entries = data if isinstance(data, list) else data.get('processes', [])
+    ranked = [(score(entry, query), entry) for entry in entries if isinstance(entry, dict)]
+    ranked = [(value, entry) for value, entry in ranked if value > 0]
+    ranked.sort(key=lambda item: (-item[0], str(item[1].get('title') or ''), str(item[1].get('id') or '')))
+    return ranked[:max(0, limit)]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('index', type=Path)
+    parser.add_argument('query')
+    parser.add_argument('--limit', type=int, default=5)
+    args = parser.parse_args()
+    try:
+        data = json.loads(args.index.read_text(encoding='utf-8'))
+        for value, entry in rank(data, args.query, args.limit):
+            print(json.dumps({
+                'score': round(value, 2), 'id': entry.get('id'), 'title': entry.get('title'),
+                'status': entry.get('status'), 'path': entry.get('path'),
+                'last_verified': entry.get('last_verified'),
+            }, ensure_ascii=False))
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f'ERROR: {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

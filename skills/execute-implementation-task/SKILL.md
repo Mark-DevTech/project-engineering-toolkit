@@ -13,14 +13,14 @@ For small bounded work, the approved plan may be a compact task definition conta
 
 Follow [shared project context](references/project-context.md). Use packet context as a starting point and verify target instructions and operation gates locally.
 
-Before editing, confirm the assigned plan revision/scope is approved, dependencies are ready, targets/write ownership are clear, and required consumed contracts exist. Confirm the actual workspace/branch and preserve pre-existing changes. If the packet lacks required information, return BLOCKED with the exact gap. Load applicable project implementation skills for assigned technology/responsibility; generic execution rules do not replace them.
+Before editing, confirm the assigned plan revision/scope is approved, dependencies are ready, targets/write ownership are clear, and required consumed contracts exist. Reuse workspace and branch evidence while valid, and preserve pre-existing changes. If the packet lacks required information, return BLOCKED with the exact gap. Load applicable project implementation skills for assigned technology/responsibility; generic execution rules do not replace them.
 
 ## Execution
 
 1. Inspect only assigned plan sections, relevant validated process references, targets and necessary dependencies. Compare actual interfaces/behavior to plan assumptions before edits.
 2. Perform assigned actions in dependency order within the declared write set. Preserve consumed/produced contracts, invariants, architecture and out-of-scope behavior. Make focused changes; do not alter another executor's work, approved plan, project guardrails or assignment.
 3. Follow project command/test/data approval gates. Authorization to implement does not automatically authorize restricted operations. Do not commit, push, tag, release, merge, or spawn subagents as part of this assignment; return such needs to the parent.
-4. Perform assigned task-local verification from TEST-* and project rules. Distinguish inspected test code, actual execution, static checks, observed CI and runtime evidence. Report exact command/results and checks not run; never substitute inspection for required execution.
+4. Perform assigned task-local verification from TEST-* and project rules. Consult [verification guidance](references/verification.md) and reuse valid evidence. Distinguish inspected test code, actual execution, static checks, observed CI and runtime evidence. Report exact command/results and checks not run.
 5. Inspect the task diff for scope, contract and invariant conformance. Return the structured result from the handoff contract with partial changes and evidence. Leave integration and feature-level verification to the parent.
 
 ## Stop conditions

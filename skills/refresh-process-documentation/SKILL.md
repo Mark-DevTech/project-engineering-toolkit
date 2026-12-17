@@ -22,5 +22,5 @@ Follow [shared project context](references/project-context.md) before substantia
 6. Update aliases/domains/roles/layers/keywords/relationships/sources/documents when the process surface changed.
 7. Set `status` to `current` only when material referenced boundaries were validated; otherwise use `stale` or `unverified` and state what remains unchecked.
 8. Follow repository approval rules before modifying documentation.
-9. After approved updates, rebuild and validate the process index using the scripts in `document-current-process` when available and command policy permits.
+9. After approved updates, preview the index rebuild and validate using the scripts in `document-current-process` when available and command policy permits. Use `--replace` only for an authorized replacement of an existing index.
 10. Report exactly which parts were revalidated, which were unchanged by evidence, and which remain unresolved.

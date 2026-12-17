@@ -2,6 +2,8 @@
 
 Load when performing this skill; project context and retrieval are shared references.
 
+For a clear local failure, record only the evidence needed to establish the cause. Use explicit hypothesis records when multiple explanations remain plausible. Reuse current reproduction evidence and avoid repeating checks without a changed assumption.
+
 ## Workflow
 
 ### 1. Frame the report

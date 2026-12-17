@@ -25,7 +25,8 @@ Follow [shared project context](references/project-context.md) before substantia
 7. Add aliases, domains, roles, layers, keywords, entry points, related process IDs, source paths/symbols, document paths, and verification commit/date to `process.json`.
 8. Follow `.ai/documentation.md` for naming/location. Default process root is `.ai/knowledge/processes/`.
 9. Before writing files, follow repository approval rules. Documentation writes are mutations.
-10. After approved writes, run `scripts/build_process_index.py` and `scripts/validate_process_library.py` when command policy permits. Never claim validation passed if commands were not run.
+10. After approved writes, preview `scripts/build_process_index.py <process-root> --dry-run`, then rebuild with `--replace` only if replacing an existing index is authorized. Run `scripts/validate_process_library.py` when permitted. Never claim validation passed if commands were not run.
+11. For legacy Markdown, use `scripts/discover_process_docs.py` on selected roots to preview provisional metadata. Preserve existing documents and records. Confirm process boundaries and references before creating metadata.
 
 ## Required process.json fields
 

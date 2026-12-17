@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "dispatch-work",
+  "title": "Dispatch work",
+  "status": "stale",
+  "aliases": ["send work"],
+  "domains": ["work"],
+  "roles": ["operator"],
+  "layers": ["ui", "service"],
+  "keywords": ["dispatch"],
+  "entry_points": ["ui/dispatch.vue"],
+  "related_processes": [],
+  "sources": [{"path": "src/work.py", "symbols": ["dispatch_work"]}],
+  "documents": {"overview": "overview.md"},
+  "last_verified": {"commit": null, "date": null}
+}

@@ -41,3 +41,7 @@ This staged approach avoids a large migration and lets planning/debugging skills
 6. Move files into the canonical `.ai/` structure later only if the project benefits from the cleanup.
 
 The profile is a resolver, not a requirement to reorganize working documentation.
+
+For Markdown-only libraries, preview candidates with `python scripts/discover_process_docs.py <repo-root> <relative-doc-root>` from the toolkit checkout. Select narrow roots and inspect shared documents and proposed source links. Keep the original Markdown in place. After approval, create metadata alongside the appropriate overview, using its actual filename in `documents.overview`. Keep new records unverified until their material source boundaries have been checked. Preview the index with `--dry-run`, then use `--replace` only if replacing the existing index is authorized. A standalone Markdown file can use its containing directory for metadata when that directory represents one process. Otherwise keep it as a navigation reference until a suitable metadata location is agreed.
+
+Index rebuilds read structured metadata only. For a small set of changed records, validate those records first and rebuild the index without rescanning application source. The utility currently rebuilds the complete metadata index.

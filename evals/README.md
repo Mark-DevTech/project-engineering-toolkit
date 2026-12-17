@@ -1,5 +1,11 @@
 # Behavioral Routing Evals
 
+## Adaptive execution cases
+
+`adaptive-cases.json` defines 24 synthetic cases. Each inherits the root defaults and adds its expected level, skills, evidence, permissions, stopping point, artifacts and verification. Export a decision prompt with `python scripts/evaluate_adaptive.py --prompt-only`. Grade a saved response with `python scripts/evaluate_adaptive.py --responses <file>`. Use `--case <id>` to select a subset.
+
+The grader checks declared levels, skill boundaries, execution choice and stopping point. Review the rationale against each case's evidence, permitted actions and verification manually. This is decision-only evaluation and does not measure actual tool calls, token use, runtime activation or task quality. No model is called by this utility.
+
 `routing-cases.json` contains 16 synthetic requests/evidence states. The runner supplies workflow entry files and shared orchestration, hides expected answers and grades the structured next-step decisions. No fake passing model response is shipped.
 
 ```text

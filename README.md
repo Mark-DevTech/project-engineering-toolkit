@@ -12,6 +12,7 @@ The plugin separates **engineering methodology** from **project-specific governa
 
 | Skill | Purpose |
 |---|---|
+| `brainstorm-solution` | Resolve material design decisions or explicitly requested brainstorming. |
 | `create-implementation-plan` | Produce a repository-grounded executor plan without implementing it. |
 | `execute-implementation-task` | Execute one assigned task/group from an approved plan with bounded scope and task-local verification. |
 | `feature-regression-review` | Review proposed or implemented changes for evidence-backed regression risks across documented processes. |
@@ -26,6 +27,8 @@ The plugin separates **engineering methodology** from **project-specific governa
 | `remove-toolkit-skill` | Safely remove an explicitly named toolkit skill and clean up dependencies and references. |
 
 The plugin intentionally does **not** include an always-on router skill. Skills have narrow descriptions so routine coding requests do not automatically trigger a large methodology.
+
+Use Light, Standard or Full execution according to risk. Reuse validated context and checks while their scope remains current. Clear requirements can proceed without brainstorming. See [project context](docs/PROJECT-CONTEXT.md) and [verification guidance](docs/ENGINEERING-VERIFICATION.md).
 
 ## Included workflows
 
@@ -97,6 +100,8 @@ Planning and debugging skills first inspect the process index and related proces
 
 ## Process metadata
 
+For Markdown-only libraries, preview candidates with `python scripts/discover_process_docs.py <repo-root> <relative-doc-root>`. Discovery is read-only and produces unverified proposals. See the [legacy example](examples/legacy-project/README.md) and [migration guidance](docs/LEGACY-PROJECT-MIGRATION.md).
+
 Each process folder contains a machine-readable `process.json`. Example:
 
 ```json
@@ -134,6 +139,8 @@ The package includes a portable root `plugin.json`, a compatibility `.codex-plug
 For standalone installation, copy the entire `skills/<skill-name>/` folder into the host's skill directory. Its local references, scripts and assets travel with it; no parent toolkit tree is required for project-facing skills. Toolkit maintenance skills need the maintained source checkout as their editing target. Explicit plugin workflows require the full toolkit tree. See [host adapters and distribution](docs/HOST-ADAPTERS.md).
 
 Maintainers update canonical shared docs/scripts, run `python scripts/sync_skill_resources.py`, then `python scripts/validate_toolkit.py .`. Validation checks standalone resource synchronization and skill-local links. Run `python -m unittest discover -s tests` for regression tests, including isolated skill-folder checks.
+
+Use `python scripts/sync_skill_resources.py --check` for a read-only drift check. Resource ownership lives in `scripts/skill_resources.json`. Adaptive decision prompts and saved-response grading are documented in [evaluation guidance](evals/README.md).
 
 For a local marketplace, copy the plugin under a marketplace root and add an entry equivalent to `examples/marketplace.json`. The marketplace `source.path` must be relative to the marketplace root and start with `./`.
 

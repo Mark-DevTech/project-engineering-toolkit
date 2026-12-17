@@ -11,6 +11,7 @@ Identify existing project behavior that a proposed or implemented feature could 
 
 1. Follow [shared project context](references/project-context.md) for each participating repository; load only relevant rules.
 2. Follow resolved repository policy for commands, tests, data access, artifacts, and approvals. Preserve existing user changes.
+3. Use [verification guidance](references/verification.md) when assessing evidence. Evaluate received feedback against current source and the approved scope before recommending changes.
 
 ## Review workflow
 

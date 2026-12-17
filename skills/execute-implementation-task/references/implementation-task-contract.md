@@ -1,6 +1,6 @@
-<!-- Generated from docs/IMPLEMENTATION-TASK-CONTRACT.md; update the canonical source and run scripts/sync_skill_resources.py. -->
-
 # Implementation Task Handoff
+
+Pass relevant decisions and evidence by accessible reference. Include scope, approval status and unresolved assumptions. Avoid copying the entire conversation or requiring a persistent handoff for routine work.
 
 Used by shared implementation orchestration, New Feature Workflow, Bug Fix Workflow and `execute-implementation-task`. This is a compact handoff contract, not a new plan/profile schema or a persisted task runner. Store artifacts only where project documentation policy calls for them.
 

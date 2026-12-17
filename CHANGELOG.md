@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 - 2026-12-17
+
+- Added risk-based execution guidance, reusable context and verification evidence, and narrowly activated solution brainstorming.
+- Added read-only legacy Markdown discovery, identifier-aware retrieval, nested process indexing and index previews.
+- Declared standalone resource ownership in a validated mapping and prevented synchronization from recreating removed skills.
+- Expanded synthetic examples and evaluation coverage. Synchronized all three manifests.
+- Existing index replacements now require `--replace` after authorization. Existing profile and process schemas remain at version 1.
+
 ## 0.7.0 - 2026-10-01
 
 Added portable host adapters and shared context/retrieval utilities while preserving standalone skill installation.

@@ -22,7 +22,7 @@ Follow [shared process retrieval](references/process-retrieval.md). Reuse valida
 
 1. Frame expected/actual behavior, environment and the original failure boundary.
 2. Resolve shared context; retrieve relevant processes and prior investigations.
-3. Load [investigation method](references/investigation-method.md) for runtime-faithful checks, causal hypotheses and confirmation criteria.
+3. Load [investigation method](references/investigation-method.md) for causal hypotheses and confirmation criteria. Use [verification guidance](references/verification.md) for proportional checks.
 4. Report evidence, first failing boundary, cause/confidence, alternatives, proposed fix direction and original-failure verification.
 5. Investigation is read-only by default. Implement only when authorized and required approval gates are satisfied; workflow callers may delegate implementation to `execute-implementation-task`.
 

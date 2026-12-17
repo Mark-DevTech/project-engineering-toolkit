@@ -1,5 +1,7 @@
 # Implementation Task Handoff
 
+Pass relevant decisions and evidence by accessible reference. Include scope, approval status and unresolved assumptions. Avoid copying the entire conversation or requiring a persistent handoff for routine work.
+
 Used by [shared implementation orchestration](IMPLEMENTATION-ORCHESTRATION.md), [New Feature Workflow](../workflows/new-feature.md), [Bug Fix Workflow](../workflows/bug-fix.md) and `execute-implementation-task`. This is a compact handoff contract, not a new plan/profile schema or a persisted task runner. Store artifacts only where project documentation policy calls for them.
 
 ## Parent task packet

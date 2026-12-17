@@ -29,8 +29,8 @@ Follow [shared process retrieval](references/process-retrieval.md). Reuse valida
 
 1. Normalize the request and confirm planning-only scope.
 2. Resolve shared context and retrieve relevant process evidence.
-3. Load [planning method](references/plan-method.md) to produce requirements, exact targets, STEP-* / TEST-* tasks, valid commands, risks and the executor contract.
+3. Load [planning method](references/plan-method.md). Use a concise plan for bounded work and detailed STEP-* / TEST-* contracts for material cross-cutting work. Reuse established design decisions. Consult [verification guidance](references/verification.md) when selecting checks.
 4. Check requirement-to-step-to-verification coverage and material unresolved decisions.
-5. Save the plan according to project documentation policy (fallback `docs/ai/plans/YYYY-MM-DD-<task-name>.md` when writes are authorized). Present readiness, approval status and limits; stop unless implementation is authorized.
+5. Follow project documentation policy for plan artifacts. Use chat for concise plans when no file is required. For formal plans, the fallback is `docs/ai/plans/YYYY-MM-DD-<task-name>.md` when writes are authorized. Present readiness, approval status and limits; stop unless implementation is authorized.
 
 A plan is not implementation approval. Optional dependency/write-set fields support scheduling without imposing a new schema. Never run approval-gated commands merely to write a plan.

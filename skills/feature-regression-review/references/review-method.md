@@ -1,5 +1,9 @@
 # Feature Regression Review Method
 
+## Receiving feedback
+
+Understand the concern and check it against current source. Reproduce or substantiate material findings where practical. Separate correctness issues from preferences, evaluate the proposed remedy independently and explain disagreements with technical evidence. Review-only scope permits findings. Apply fixes only with authorization, and return material scope changes for a decision.
+
 Use these rules to keep cross-feature claims causal, scoped, and verifiable. Apply only relevant contract categories; this is not a requirement to inspect every category in every review.
 
 ## Changed-contract inventory
