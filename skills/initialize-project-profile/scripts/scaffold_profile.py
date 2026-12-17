@@ -2,6 +2,7 @@
 """Create a neutral .ai project-profile skeleton without overwriting existing files."""
 from __future__ import annotations
 import argparse, json
+import sys
 from pathlib import Path
 
 WORKFLOWS=['feature','bug','testing','database','review','refactor','deployment','multi-repository']
@@ -13,6 +14,9 @@ def put(path:Path, text:str):
     path.write_text(text, encoding='utf-8'); print(f'CREATE: {path}')
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap=argparse.ArgumentParser()
     ap.add_argument('repo_root')
     ap.add_argument('--project-id', required=True)

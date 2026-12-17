@@ -2,6 +2,8 @@
 
 # Proportional Testing and Verification
 
+Reuse verification for unchanged source and environment. For review feedback, check reachability and existing guards before accepting a proposed remedy. Record the evidence and scope decision.
+
 Choose checks from the affected behavior and project policy. Inspect existing test patterns first. For a confirmed defect, prefer a regression test that preserves the failing boundary. Observe the intended failure before fixing when practical and authorized. Use test-first development where it improves confidence.
 
 Run focused checks first. Expand for shared contracts, affected consumers, security, data or integration risk. Respect command, data and environment approvals. Inspect relevant error output on failure and retain material diagnostics.

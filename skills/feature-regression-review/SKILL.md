@@ -1,6 +1,6 @@
 ---
 name: feature-regression-review
-description: Review a proposed feature or implemented change set for evidence-backed regression risks to other project processes, using changed contracts and indexed process documentation. Do not use for feature planning without cross-feature review, debugging a reported failure, or documenting a current process.
+description: Review a proposed or implemented change for cross-feature regression risks, or evaluate received code review feedback against current source. Do not use for ordinary feature planning, debugging a reported failure or documenting a process.
 ---
 
 # Feature Regression Review
@@ -11,9 +11,11 @@ Identify existing project behavior that a proposed or implemented feature could 
 
 1. Follow [shared project context](references/project-context.md) for each participating repository; load only relevant rules.
 2. Follow resolved repository policy for commands, tests, data access, artifacts, and approvals. Preserve existing user changes.
-3. Use [verification guidance](references/verification.md) when assessing evidence. Evaluate received feedback against current source and the approved scope before recommending changes.
+3. Use [verification guidance](references/verification.md) when assessing evidence. For received feedback, follow the decision steps in [review method](references/review-method.md).
 
 ## Review workflow
+
+For a request limited to received feedback, use the receiving-feedback steps in [review method](references/review-method.md). Expand into cross-feature tracing only for a demonstrated dependency or explicit review scope.
 
 1. **Select mode.** `PROPOSED` reviews an issue, specification, design, or plan before code exists. `IMPLEMENTED` reviews a diff, branch, commit range, or PR. If a request spans both, keep conclusions separated by mode.
 2. **Establish the change set.** In `IMPLEMENTED` mode, inspect the authoritative base-to-head change set when available, using merge-base/base-to-head semantics. Read changed hunks and resulting contracts; filenames alone are not impact evidence. If unavailable, state the basis and limitation. In `PROPOSED` mode, extract only explicit planned changes and mark unknown implementation details.

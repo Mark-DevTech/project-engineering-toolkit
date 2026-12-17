@@ -1,5 +1,7 @@
 # Project Engineering Toolkit
 
+Version 0.8.1 strengthens index replacement, standalone resource validation and adaptive evaluations. Legacy Markdown can be searched directly with `scripts/discover_process_docs.py` using `--query`, `--limit` and `--compact`. See [process retrieval](docs/PROCESS-RETRIEVAL.md) for safe migration and index replacement.
+
 A ChatGPT/Codex plugin with reusable engineering skills and explicitly selected workflows that adapt to the repository currently being worked on.
 
 The plugin separates **engineering methodology** from **project-specific governance**:

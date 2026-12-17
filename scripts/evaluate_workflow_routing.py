@@ -100,6 +100,9 @@ def invoke(host, model, text, timeout):
         return response, {'model_requested':model or 'host default','model_usage':envelope.get('modelUsage',{})}
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', choices=['codex','claude'])
     parser.add_argument('--model', help='Explicit host model ID; no automatic weaker-model substitution')

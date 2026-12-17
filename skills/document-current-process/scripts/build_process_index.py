@@ -1,69 +1,79 @@
 #!/usr/bin/env python3
-"""Build a version-1 process index from structured metadata, with safe previews."""
+"""Build a schema-v1 process index with guarded, atomic replacement."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
 from pathlib import Path
+import stat
 import sys
+import tempfile
 
-FIELDS = ['id', 'title', 'status', 'aliases', 'domains', 'roles', 'layers',
-          'keywords', 'entry_points', 'related_processes', 'sources', 'documents', 'last_verified']
-EXCLUDED = {'.git', '.venv', 'venv', 'node_modules', 'vendor', 'dist', 'build',
-            'coverage', '__pycache__', '.aws', '.ssh', 'secrets', 'credentials'}
-
-
-def metadata_files(root: Path):
-    for directory, dirs, files in os.walk(root, followlinks=False):
-        base = Path(directory)
-        dirs[:] = sorted(d for d in dirs if d.lower() not in EXCLUDED
-                         and not d.lower().startswith('.env') and not (base / d).is_symlink())
-        if 'process.json' in files and not (base / 'process.json').is_symlink():
-            yield base / 'process.json'
+sys.dont_write_bytecode = True
+from process_index_validation import index_entry, index_shape, scan_records
 
 
 def build(root: Path) -> dict:
     root = root.resolve()
-    if not root.is_dir():
-        raise ValueError('Process root does not exist')
-    entries, ids = [], set()
-    for meta in metadata_files(root):
-        data = json.loads(meta.read_text(encoding='utf-8'))
-        pid = data.get('id')
-        if not isinstance(pid, str) or not pid or pid in ids:
-            raise ValueError(f'Missing or duplicate process id in {meta}')
-        ids.add(pid)
-        overview = (data.get('documents') or {}).get('overview', 'README.md')
-        if not isinstance(overview, str) or Path(overview).is_absolute() or '..' in Path(overview).parts:
-            raise ValueError(f'Invalid overview path in {meta}')
-        document = meta.parent / overview
-        if document.is_symlink() or not document.resolve().is_relative_to(root) or not document.is_file():
-            raise ValueError(f'Missing or unsafe overview in {meta}')
-        entry = {key: data.get(key) for key in FIELDS}
-        entry['path'] = document.relative_to(root).as_posix()
-        entries.append(entry)
+    records = scan_records(root)
+    entries = [index_entry(root, path, data) for path, data in records.values()]
     return {'schema_version': 1, 'processes': entries}
 
 
+def atomic_write(destination: Path, payload: str) -> None:
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n',
+                                         dir=destination.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if destination.exists():
+            os.chmod(temporary, stat.S_IMODE(destination.stat().st_mode))
+        os.replace(temporary, destination)
+        temporary = None
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def output_path(root: Path, output: Path | None) -> Path:
+    path = Path(os.path.abspath(output or root / 'index.json'))
+    if (not path.is_relative_to(root) or path.suffix.lower() != '.json'
+            or path.name.lower() == 'process.json'):
+        raise ValueError('Index output must be a JSON file inside the process root')
+    if any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+           for p in (path, *path.parents) if p != root and p.is_relative_to(root)):
+        raise ValueError('Index output must not traverse links')
+    if not path.resolve().is_relative_to(root):
+        raise ValueError('Index output escapes the process root')
+    return path
+
+
 def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('process_root', type=Path)
     parser.add_argument('--output', type=Path, help='Index path within the process root')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--dry-run', action='store_true', help='Print proposed index')
-    mode.add_argument('--check', action='store_true', help='Check index without writing')
-    parser.add_argument('--replace', action='store_true', help='Authorize replacing an existing index')
+    mode.add_argument('--dry-run', action='store_true', help='Print the proposed index')
+    mode.add_argument('--check', action='store_true', help='Check without writing')
+    parser.add_argument('--replace', action='store_true', help='Authorize replacement of an existing index')
+    parser.add_argument('--allow-removals', action='store_true',
+                        help='Authorize dropping existing IDs, including clearing the index')
     args = parser.parse_args()
     try:
         root = args.process_root.resolve()
-        output = args.output or root / 'index.json'
-        absolute = output.absolute()
-        if (any(p.is_symlink() for p in (absolute, *absolute.parents) if p.is_relative_to(root))
-                or not output.resolve().is_relative_to(root)
-                or output.suffix.lower() != '.json' or output.name.lower() == 'process.json'):
-            raise ValueError('Index output must be a non-symlink file inside the process root')
-        payload = json.dumps(build(root), indent=2, ensure_ascii=False) + '\n'
+        output = output_path(root, args.output)
+        proposed = build(root)
+        problems = index_shape(proposed)
+        if problems:
+            raise ValueError('; '.join(problems))
+        payload = json.dumps(proposed, indent=2, ensure_ascii=False) + '\n'
         if args.dry_run:
             print(payload, end='')
         elif args.check:
@@ -72,13 +82,22 @@ def main() -> int:
                 return 1
             print(f'Index current: {output}')
         else:
-            if output.exists() and not args.replace:
-                raise ValueError('Index exists; use --replace only when replacement is authorized')
             if output.exists():
+                if not args.replace:
+                    raise ValueError('Index exists; use --replace only when replacement is authorized')
                 existing = json.loads(output.read_text(encoding='utf-8'))
-                if not isinstance(existing, dict) or not isinstance(existing.get('processes'), list):
-                    raise ValueError('Refusing to replace a file that is not a process index')
-            output.write_text(payload, encoding='utf-8', newline='\n')
+                problems = index_shape(existing)
+                if problems:
+                    raise ValueError('Refusing to replace an unrecognized index: ' + '; '.join(problems)
+                                     + '. Preserve the file and migrate to a new index path.')
+                if not existing['processes'] and output.name.lower() != 'index.json':
+                    raise ValueError('An empty index at a nonstandard path is ambiguous; use index.json')
+                previous_ids = {entry['id'] for entry in existing['processes']}
+                next_ids = {entry['id'] for entry in proposed['processes']}
+                if previous_ids - next_ids and not args.allow_removals:
+                    raise ValueError('Replacement would remove process IDs; inspect the preview and use '
+                                     '--allow-removals only when authorized')
+            atomic_write(output, payload)
             print(f'Wrote index: {output}')
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         print(f'ERROR: {exc}', file=sys.stderr)

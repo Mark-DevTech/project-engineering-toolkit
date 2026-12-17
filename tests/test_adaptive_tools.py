@@ -187,7 +187,8 @@ class AdaptiveEvaluationTests(unittest.TestCase):
             for field in ('level', 'active', 'inactive', 'evidence', 'permitted', 'prohibited',
                           'stop', 'artifacts', 'verification', 'execution'):
                 self.assertIn(field, case)
-        rows = [{**{key: c[key] for key in ('id', 'level', 'active', 'execution', 'stop')},
+        rows = [{**{key: c[key] for key in ('id', 'level', 'active', 'execution', 'stop', 'approval',
+                                             'implementation', 'artifacts', 'verification_mode')},
                  'reason': 'Fixture for grader testing'} for c in cases]
         self.assertEqual(evaluation.grade(cases, {'decisions': rows}, skills), [])
         rows[0]['active'] = ['brainstorm-solution']

@@ -14,8 +14,8 @@ STOP = {'the', 'a', 'an', 'to', 'of', 'for', 'and', 'in', 'is', 'on', 'how', 'do
 def words(value: str) -> list[str]:
     value = re.sub(r'([A-Z]+)([A-Z][a-z])', r'\1 \2', value)
     value = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', value)
-    return [word.lower() for word in re.findall(r'[A-Za-z0-9]+', value)
-            if word.lower() not in STOP]
+    return [word.casefold() for word in re.findall(r'[^\W_]+', value, re.UNICODE)
+            if word.casefold() not in STOP]
 
 
 def flatten(value) -> list[str]:
@@ -74,6 +74,9 @@ def rank(data, query: str, limit: int = 5) -> list[tuple[float, dict]]:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('index', type=Path)
     parser.add_argument('query')

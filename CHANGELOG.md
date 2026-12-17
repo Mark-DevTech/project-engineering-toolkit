@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.1 - 2026-12-17
+
+- Guard index replacement with schema validation, complete discovery, explicit removal authorization and atomic writes.
+- Validate indexed document paths against metadata in both standalone validators.
+- Restrict adaptive skill activation grading and validate approval, artifact and verification decisions.
+- Support UTF-8 command output and focused, unverified legacy discovery with snapshot comparison.
+- Track generated resource ownership across scripts, references and assets.
+- Refine brainstorming and review guidance and add a local synthetic discovery benchmark.
+
 ## 0.8.0 - 2026-12-17
 
 - Added risk-based execution guidance, reusable context and verification evidence, and narrowly activated solution brainstorming.

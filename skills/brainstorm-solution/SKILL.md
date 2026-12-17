@@ -14,3 +14,9 @@ Resolve material decisions before planning. An explicit brainstorming request ma
 5. Pass decisions, relevant evidence and remaining uncertainties to planning when requested. Continue only within the user's scope and applicable approval gates.
 
 Use a concise response by default. Create a design document only when requested or required by project policy and authorized. Do not commit or implement during brainstorming.
+
+## Choose depth
+
+For a quick decision, inspect the relevant evidence and recommend a direction with its meaningful trade-off. For standard brainstorming, establish objectives, compare viable approaches and resolve material unknowns. For architectural decisions, also examine system boundaries, failure modes, migration, compatibility and rollback. Choose depth during ordinary reasoning.
+
+Evaluate the underlying problem independently. Consider existing functionality, configuration-only changes and no change where appropriate. Compare options against correctness, simplicity, maintainability, business needs, security, data integrity, operational cost, performance, regression risk, testing effort and reversibility as relevant. Challenge unsupported assumptions respectfully with evidence. Reopen an approved decision only when material new evidence invalidates it.

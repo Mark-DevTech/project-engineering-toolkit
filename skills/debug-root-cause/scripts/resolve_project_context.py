@@ -70,6 +70,9 @@ def resolve(repo: Path, workflows=(), skill=None, targets=()):
     }
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repo_root', type=Path)
     parser.add_argument('--workflow', action='append', default=[])

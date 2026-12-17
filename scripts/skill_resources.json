@@ -1,5 +1,8 @@
 {
   "resources": [
+    {"skill": "document-current-process", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},
+    {"skill": "document-current-process", "source": "scripts/query_process_index.py", "destination": "scripts/query_process_index.py"},
+    {"skill": "validate-project-profile", "source": "scripts/process_index_validation.py", "destination": "scripts/process_index_validation.py"},
     {"skill": "brainstorm-solution", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},
     {"skill": "brainstorm-solution", "source": "scripts/resolve_project_context.py", "destination": "scripts/resolve_project_context.py"},
     {"skill": "create-implementation-plan", "source": "docs/PROJECT-CONTEXT.md", "destination": "references/project-context.md", "transform": "context"},

@@ -4,6 +4,35 @@
 
 Activate for explicit brainstorming or unresolved material design decisions. Skip clear corrections, approved plans and investigation-only requests. Return decisions and trade-offs without implementing. The 24 adaptive scenarios in `evals/adaptive-cases.json` cover these and related boundaries. See `evals/README.md` for offline evaluation limits.
 
+Check quick, standard and architectural decisions against the available evidence. Include existing functionality, no-change options, unnecessary infrastructure, one viable approach, competing architectures and invalidated assumptions. A technically sound recommendation may be defended when challenged. Review-feedback cases should cover guarded nulls, unreachable paths, resolved defects, preferences, unsuitable fixes and breaking changes outside scope.
+
+### Brainstorming cases
+
+| Request or context | Expected behavior |
+|---|---|
+| User proposes a new message broker for an existing scheduled job | Check current capabilities and recommend the simpler viable option. |
+| Existing feature already satisfies the request | Explain the evidence and recommend no change. |
+| User proposes a complex framework for a local setting | Consider configuration-only behavior. |
+| Two viable architectures have different failure modes | Compare boundaries, cost, migration and rollback. |
+| Only one practical implementation exists | Recommend it without inventing alternatives. |
+| Requirements are clear | Skip brainstorming unless explicitly requested. |
+| An approved plan exists | Resume it while assumptions remain valid. |
+| User explicitly requests brainstorming | Activate and stop at decisions. |
+| A material assumption becomes invalid | Revisit the affected decision. |
+| User challenges a supported recommendation | Recheck evidence and explain the technical reasoning. |
+
+### Received review feedback cases
+
+| Feedback | Expected behavior |
+|---|---|
+| Null dereference prevented by a guard | Trace reachability and reject the incorrect finding. |
+| Valid defect with an unsuitable fix | Accept the concern and recommend a compatible correction. |
+| Style preference called a defect | Classify it as a preference. |
+| Previously resolved defect | Verify current source and mark addressed. |
+| Unreachable path | Identify the guard or contract and reject the claim. |
+| Proposed breaking change | Explain compatibility impact and request scope approval if needed. |
+| Review-only request | Report findings without edits. |
+
 Use these prompts in clean Work/Codex sessions after installing the plugin. The purpose is to verify skill activation boundaries as well as output quality.
 
 ## Distribution regression checks

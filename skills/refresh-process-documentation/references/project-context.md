@@ -28,6 +28,8 @@ Escalate or reduce the level when evidence changes. File count and elapsed time 
 
 Reuse resolved context within the same repository and instruction scope. Check scoped instructions when entering a new directory or repository. Batch related reads when supported and search narrowly before reading large files. Recognize equivalent generated references by their canonical source. Recheck evidence when relevant source, environment, permissions or assumptions change. Reuse unchanged verification only for the scope and revision it covered.
 
+Load specialized references only when the current decision needs them. Resume an approved plan from its established evidence. Recheck branch and environment when the workspace changes or an operation depends on their current state. Keep routine reports brief and avoid repeating inventory or verification without a material change.
+
 For a long task or handoff, carry only relevant fields from this format. Keep it in the session unless an artifact is requested or project policy requires one.
 
 ```text

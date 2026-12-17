@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from sync_skill_resources import expected_resources
+from sync_skill_resources import digest, expected_resources, inventory, orphaned_resources, owners
 
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -59,6 +59,9 @@ def parse_frontmatter(path: Path, errors: list[str]):
 
 
 def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser()
     parser.add_argument("root", nargs="?", default=".")
     args = parser.parse_args()
@@ -227,9 +230,21 @@ def main() -> int:
 
     # Every installable folder must retain its own resources and local links.
     try:
-        for path, expected in expected_resources(root).items():
+        resources = expected_resources(root)
+        for path, expected in resources.items():
             if not path.is_file() or path.read_text(encoding="utf-8") != expected:
                 errors.append(f"Stale skill resource: {path.relative_to(root)}; run scripts/sync_skill_resources.py")
+        recorded = inventory(root)
+        ownership = owners(root)
+        if set(recorded) != set(ownership):
+            errors.append("Resource inventory differs from mappings; review with --record-inventory")
+        for name, owner in ownership.items():
+            entry = recorded.get(name, {})
+            path = root / name
+            if any(entry.get(k) != v for k, v in owner.items()) or entry.get("sha256") != digest(resources[path]):
+                errors.append(f"Stale resource inventory entry: {name}")
+        for path in orphaned_resources(root, resources):
+            errors.append(f"Orphan generated resource: {path.relative_to(root)}")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"Cannot validate standalone skill resources: {exc}")
     skill_folders = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []

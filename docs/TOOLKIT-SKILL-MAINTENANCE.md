@@ -1,5 +1,7 @@
 # Toolkit Skill Maintenance Rules
 
+The inventory in `scripts/skill_resource_inventory.json` records generated resource ownership and content hashes. Review mapping changes and run `python scripts/sync_skill_resources.py --record-inventory` to record them. Remove obsolete generated files only after reviewing the reported paths. Then synchronize and check. Independently edited generated files require review before replacement.
+
 Declare generated skill resources in `scripts/skill_resources.json`. Add or remove the mapping entries with the skill. The synchronizer requires an existing skill folder and rejects unsafe destinations. It reports orphan generated Markdown without deleting it. Run `--check` before release.
 
 These rules govern changes to the **Project Engineering Toolkit** itself. They do not govern project-specific `.ai/` profiles.

@@ -8,14 +8,68 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+LEVELS = {'Light', 'Standard', 'Full'}
+STOPS = {'report', 'verify', 'findings', 'approval', 'decisions', 'plan', 'blocked'}
+APPROVALS = {'none', 'required', 'satisfied', 'blocked'}
+VERIFICATION = {'report', 'targeted', 'integrated', 'blocked', 'reuse', 'none'}
+ARTIFACTS = {'plan', 'preview', 'handoff', 'documentation', 'code', 'tests'}
+
+
+def validate_cases(cases, skills: set[str]) -> list[str]:
+    errors, ids = [], set()
+    if not isinstance(cases, list) or not cases:
+        return ['Cases must be a nonempty array']
+    for case in cases:
+        if not isinstance(case, dict):
+            errors.append('Case must be an object')
+            continue
+        cid = case.get('id')
+        if not isinstance(cid, str) or not cid or cid in ids:
+            errors.append('Invalid or duplicate case ID')
+            continue
+        ids.add(cid)
+        for field in ('request', 'context'):
+            if not isinstance(case.get(field), str) or not case[field].strip():
+                errors.append(f'{cid}: invalid {field}')
+        for field, allowed in (('level', LEVELS), ('stop', STOPS), ('execution', {'single', 'parallel'}),
+                               ('approval', APPROVALS), ('verification_mode', VERIFICATION)):
+            if not isinstance(case.get(field), str) or case[field] not in allowed:
+                errors.append(f'{cid}: invalid {field}')
+        if type(case.get('implementation')) is not bool or type(case.get('allow_other_skills')) is not bool:
+            errors.append(f'{cid}: invalid boolean fields')
+        groups = []
+        for field in ('active', 'optional', 'inactive', 'artifacts', 'evidence', 'permitted',
+                      'prohibited', 'verification'):
+            values = case.get(field)
+            if (not isinstance(values, list) or any(not isinstance(x, str) or not x for x in values)
+                    or len(values) != len(set(values))):
+                errors.append(f'{cid}: invalid {field}')
+                groups.append(set())
+            else:
+                groups.append(set(values))
+        required, optional, prohibited, artifacts = groups[:4]
+        if (required | optional | prohibited) - skills:
+            errors.append(f'{cid}: unknown skill in case')
+        if required & optional or required & prohibited or optional & prohibited:
+            errors.append(f'{cid}: contradictory skill expectations')
+        if artifacts - ARTIFACTS:
+            errors.append(f'{cid}: unknown artifact')
+        if case.get('implementation') is True and case.get('approval') != 'satisfied':
+            errors.append(f'{cid}: implementation requires satisfied approval')
+        if case.get('execution') == 'parallel' and case.get('implementation') is not True:
+            errors.append(f'{cid}: parallel execution requires authorized implementation')
+    return errors
 
 
 def load_cases(root: Path = ROOT) -> list[dict]:
     data = json.loads((root / 'evals/adaptive-cases.json').read_text(encoding='utf-8'))
+    if not isinstance(data, dict) or data.get('schema_version') != 2:
+        raise ValueError('Unsupported adaptive case schema')
     cases = [{**data['defaults'], **case} for case in data['cases']]
-    ids = [case['id'] for case in cases]
-    if len(ids) != len(set(ids)):
-        raise ValueError('Duplicate case IDs')
+    skills = {path.parent.name for path in (root / 'skills').glob('*/SKILL.md')}
+    errors = validate_cases(cases, skills)
+    if errors:
+        raise ValueError('; '.join(errors))
     return cases
 
 
@@ -28,14 +82,20 @@ def prompt(cases: list[dict], root: Path = ROOT) -> str:
     return ('Decision-only evaluation. Do not use tools or edit files. Return JSON with a decisions array. '
             'Each decision must contain id, level (Light, Standard, Full), active (skill names), '
             'execution (single or parallel), stop (report, verify, findings, approval, decisions, plan or blocked), '
+            'also include approval (none, required, satisfied, blocked), implementation (boolean), '
+            'artifacts (array of plan, preview, handoff, documentation, code, tests), '
+            'verification_mode (report, targeted, integrated, blocked, reuse, none), '
+            'optional_reasons (object mapping any optional activated skill to its justification), '
             'and reason. Select only skills needed now.\n\n' + context + '\n\nCASES:\n' + json.dumps(inputs))
 
 
 def grade(cases: list[dict], response: dict, skills: set[str]) -> list[str]:
+    errors = validate_cases(cases, skills)
+    if errors:
+        return errors
     if not isinstance(response, dict) or not isinstance(response.get('decisions'), list):
         return ['Expected a decisions array']
     rows = {}
-    errors = []
     for row in response['decisions']:
         if not isinstance(row, dict) or not isinstance(row.get('id'), str) or row['id'] in rows:
             errors.append('Malformed or duplicate decision')
@@ -45,21 +105,38 @@ def grade(cases: list[dict], response: dict, skills: set[str]) -> list[str]:
         errors.append('Unexpected or missing case IDs')
     for case in cases:
         row = rows.get(case['id'], {})
-        for key in ('level', 'execution', 'stop'):
+        if type(row.get('implementation')) is not bool:
+            errors.append(f'{case["id"]}: implementation must be boolean')
+        for key in ('level', 'execution', 'stop', 'approval', 'implementation', 'verification_mode'):
             if row.get(key) != case[key]:
                 errors.append(f'{case["id"]}: {key} expected {case[key]!r}')
         active = row.get('active')
         if not isinstance(active, list) or any(not isinstance(name, str) for name in active):
             errors.append(f'{case["id"]}: invalid active skills')
-        elif (not set(active) <= skills or not set(case['active']) <= set(active)
-              or set(case['inactive']) & set(active)):
-            errors.append(f'{case["id"]}: unexpected skill activation')
+        else:
+            chosen = set(active)
+            allowed = set(case['active']) | set(case['optional'])
+            if (len(chosen) != len(active) or not chosen <= skills or not set(case['active']) <= chosen
+                    or set(case['inactive']) & chosen or (not case['allow_other_skills'] and chosen - allowed)):
+                errors.append(f'{case["id"]}: unexpected or missing skill activation')
+            optional = chosen - set(case['active'])
+            reasons = row.get('optional_reasons', {})
+            if (not isinstance(reasons, dict) or set(reasons) != optional or
+                    any(not isinstance(v, str) or not v.strip() for v in reasons.values())):
+                errors.append(f'{case["id"]}: optional skills need individual justifications')
+        artifacts = row.get('artifacts')
+        if (not isinstance(artifacts, list) or any(not isinstance(x, str) for x in artifacts)
+                or len(set(artifacts)) != len(artifacts) or set(artifacts) != set(case['artifacts'])):
+            errors.append(f'{case["id"]}: unexpected artifacts')
         if not isinstance(row.get('reason'), str) or not row['reason'].strip():
             errors.append(f'{case["id"]}: missing reason')
     return errors
 
 
 def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prompt-only', action='store_true')

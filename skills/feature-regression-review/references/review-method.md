@@ -4,6 +4,12 @@
 
 Understand the concern and check it against current source. Reproduce or substantiate material findings where practical. Separate correctness issues from preferences, evaluate the proposed remedy independently and explain disagreements with technical evidence. Review-only scope permits findings. Apply fixes only with authorization, and return material scope changes for a decision.
 
+1. Identify the concern, affected code and reachable execution path.
+2. Check guards, validation and contracts. Reproduce material findings when practical and authorized.
+3. Assess the proposed correction for compatibility and regression risk. Consider a smaller correction when appropriate.
+4. Classify the feedback as a confirmed defect, valid concern with a different remedy, already addressed, incorrect, preference, insufficient evidence or outside approved scope. State the evidence and scope decision.
+5. Implement only authorized corrections. Handle routine disagreement directly without extra reviewers.
+
 Use these rules to keep cross-feature claims causal, scoped, and verifiable. Apply only relevant contract categories; this is not a requirement to inspect every category in every review.
 
 ## Changed-contract inventory
